@@ -26,6 +26,8 @@ feat: add hat wobble
 
 ## Message subject (first line)
 
+First line cannot be longer than 70 characters, second line is always blank and other lines should be wrapped at 80 characters.
+
 **Allowed `<type>` values:**
 
 - `feat`: (new feature for the user, not a new feature for build script)
