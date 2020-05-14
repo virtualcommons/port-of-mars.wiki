@@ -1,16 +1,16 @@
 
 
 # Introduction
-Functional testing is a type of software testing that validates the software system against the functional requirements and specifications of the project. The goal of functional testing is to test each component and its function and compare the testing results with the expected outcome in a software application.
+Functional testing is a type of software testing that validates the software system against the functional requirements and specifications of the project. The goal of functional testing is to test each component and its function and compare the testing results with the expected outcome.
 
 ## Test Process
-| Step  | Description     |
-| :---- | :-------------: | 
-|   1   | Understand application use cases and functions | 
-|   2   | Identify test input or valid test data | 
-|   3   | Compute the expected outcomes with the selected test input values |
-|   4   | Execute test cases |
-|   5   | Compare actual and computed expected result |
+|   Step    | Description     |
+| :-------- | :-------------: | 
+|   **1**   | Understand application use cases and functions | 
+|   **2**   | Identify test input or valid test data | 
+|   **3**   | Compute the expected outcomes with the selected test input values |
+|   **4**   | Execute test cases |
+|   **5**   | Compare actual and computed expected result |
 
 
 # Objectives and Tasks
