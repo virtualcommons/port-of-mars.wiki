@@ -59,6 +59,21 @@ In addition to the use cases described above, ensure that conditions are valid t
 # Testing Strategy
 Below are suggestions for useful tools.
 
+## Game Dev Mode 
+1. Login to the game with the developer login.
+2. On the Player Dashboard, click `Join a Game`.
+3. Click `Distribute Groups` button to be allocated into a game.
+4. On the left side, click the round arrow button to slide out a navigation menu.
+5. On the navigation menu, click `Enable DevTools`.
+
+Once DevTools is enabled, the following shortcuts are available to use:
+
+|   Keystroke    | Command     |
+| :-------------- | :-------------: | 
+|   **q**   | Reset game to Round 1. |
+|   **r**   | Advance the game to the next Phase |  
+
+
 ## Test Data
 Data recorded during the game will be delivered to the interns in CSV file format for data analysis.
 
