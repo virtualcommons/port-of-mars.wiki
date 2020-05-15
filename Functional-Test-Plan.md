@@ -27,16 +27,27 @@ Testing the Port of Mars application will focus on the following high-level func
 ## Use Cases
 A user can:
 
-* Sign in with their ASUrite sign in information.
-* Learn the rules of the game via a tutorial that prefaces actual gameplay.
-* Chat with other players in every phase of a round in the game.
-* View their profile statistics.
-* View a log of the history of events that has transpired during the duration of the game.
-* Invest timeblocks to increase system health during the investment phase of the game.
-* Invest timeblocks to purchase influence cards during the investment phase of the game.
-* Trade accomplishment cards with other players during trading phase of the game.
-* Purchase accomplishment cards with influence cards during the accomplishment purchase phase of the game.
-* Discard accomplishment cards during the discard phase of the game.
-* View the final results and stats at the end of the game.
+* Access and use the Port of Mars application across all browsers and resolutions greater and including iPad.
+* Login with ASUrite credentials.
+* View and sign consent form with a valid email.
+* Verify their email.
+* Pass tutorial quiz and complete tutorial.
+* Complete all required surveys.
+* View their profile statistics and action items on the player dashboard.
+* Join a game.
+* Use chat to communicate with other players in every phase of a round in the game.
+* View a log of the history of events that have transpired during the duration of the game.
+* Click 'Ready to Advance' to set their readiness.
+* Draw the correct amount of Events based on the System Health.
+* Vote during and Event requiring player interaction.
+* Invest time blocks to increase System Health during the Investment phase of the game.
+* Invest time blocks to purchase Resources (Culture/Science/Legacy/Finance/Government) during the investment phase of the game.
+* Trade altruistically (1-0 or 0-1 trades).
+* Send a Trade to other players during Trade phase.
+* Cancel a Trade.
+* Purchase Accomplishments with Resources during Purchase phase.
+* Discard Accomplishments during Discard phase.
+* In the case of Victory, display winners on Victory screen.
+* In the case of Defeat or Victory, display Mars Log on the screen in descending order
 * Take an exit survey at the end of the game.
 
