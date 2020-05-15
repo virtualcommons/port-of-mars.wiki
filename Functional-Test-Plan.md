@@ -2,6 +2,8 @@
 # Introduction
 Functional testing is a type of software testing that validates the software system against the functional requirements and specifications of the project. The goal of functional testing is to test each component and its function and compare the testing results with the expected outcome.
 
+For the purpose of this project, the focus of this testing is frontend testing to verify the frontend functionality, GUI, and Usability and ensure that every user is protected from any bugs.
+
 ## Test Process
 |   Step    | Description     |
 | :-------- | :-------------: | 
@@ -57,5 +59,28 @@ In addition to the use cases described above, ensure that conditions are valid t
 # Testing Strategy
 Below are suggestions for useful tools.
 
+## Test Data
+Data recorded during the game will be delivered to the interns in CSV file format for data analysis.
+
+## Report Bugs and Issues
+For any bugs that you encounter, submit an issue on GitHub.
+
+### Submitting a GitHub Issue
+
+The development team utilizes GitHub's issue tracker to keep a list of issues relating to the Port of Mars application. Open questions, action items, bugs and play test notes and tasks are typically documented in the Issues section by the development team.
+
+**Prerequisites:** own a GitHub account
+
+|   Step    | Direction     |
+| :-------- | :-------------: | 
+|   **1**   | Go to the [Port of Mars GitHub repository](https://github.com/virtualcommons/port-of-mars/). | 
+|   **2**   | In the horizontal tabbed menu at the top of the repository, click [Issues](https://github.com/virtualcommons/port-of-mars/issues). | 
+|   **3**   | Click the green [New Issue](https://github.com/virtualcommons/port-of-mars/issues/new) button. |
+|   **4**   | Populate the new issue text fields with a title and description of the issue. Be sure to label the issue appropriately. Since the focus is frontend testing, most of the time the labels will be `frontend` and `bug`. |
+|   **5**   | Review your new issue, and the click the **Submit New Issue** button. |
+
 ## Cross-Browser Testing
 Dev tools can be used to view the browser in different resolutions. To toggle responsive design mode in your browser: `Ctrl + Shift + M` to view the application in a responsive design mode. You can switch the device views and view the application in various resolutions.
+
+## Frontend Performance Testing
+* [Page Speed](https://developers.google.com/speed) : add-on by Google; evaluates the web page and provides suggestions to minimize loading time; makes web page retrieval quicker when users access web pages using Google search engine. 
