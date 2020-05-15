@@ -77,7 +77,7 @@ The development team utilizes GitHub's issue tracker to keep a list of issues re
 |   **2**   | In the horizontal tabbed menu at the top of the repository, click [Issues](https://github.com/virtualcommons/port-of-mars/issues). | 
 |   **3**   | Click the green [New Issue](https://github.com/virtualcommons/port-of-mars/issues/new) button. |
 |   **4**   | Populate the new issue text fields with a title and description of the issue. Be sure to label the issue appropriately. Since the focus is frontend testing, most of the time the labels will be `frontend` and `bug`. |
-|   **5**   | Review your new issue, and the click the **Submit New Issue** button. |
+|   **5**   | Review your new issue, and then click the **Submit New Issue** button. |
 
 ## Cross-Browser Testing
 Dev tools can be used to view the browser in different resolutions. To toggle responsive design mode in your browser: `Ctrl + Shift + M` to view the application in a responsive design mode. You can switch the device views and view the application in various resolutions.
