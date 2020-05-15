@@ -28,6 +28,7 @@ Testing the Port of Mars application will focus on the following high-level func
 A user can:
 
 * Access and use the Port of Mars application across all browsers and resolutions greater and including iPad.
+* Access and use the Port of Mars application if they are visually impaired.
 * Login with ASUrite credentials.
 * View and sign consent form with a valid email.
 * Verify their email.
@@ -35,6 +36,7 @@ A user can:
 * Complete all required surveys.
 * View their profile statistics and action items on the player dashboard.
 * Join a game.
+* Play with functional Bots in the case that another player is deemed idle.
 * Use chat to communicate with other players in every phase of a round in the game.
 * View a log of the history of events that have transpired during the duration of the game.
 * Click 'Ready to Advance' to set their readiness.
@@ -49,7 +51,7 @@ A user can:
 * Discard Accomplishments during Discard phase.
 * In the case of Victory, display winners on Victory screen.
 * In the case of Defeat or Victory, display Mars Log on the screen in descending order
-* Take an exit survey at the end of the game.
+* Take an exit survey at the end of the 
 
 In addition to the use cases described above, ensure that conditions are valid throughout game play. For example, ensuring the conditions of a game are correct for all corner cases (e.g. are consecutive Event effects being applied correctly? Is contributed System Health being calculated and applied correctly?)
 
