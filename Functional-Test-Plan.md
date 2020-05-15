@@ -1,5 +1,4 @@
 
-
 # Introduction
 Functional testing is a type of software testing that validates the software system against the functional requirements and specifications of the project. The goal of functional testing is to test each component and its function and compare the testing results with the expected outcome.
 
@@ -17,8 +16,8 @@ Functional testing is a type of software testing that validates the software sys
 ## High-Level Functions
 Testing the Port of Mars application will focus on the following high-level functions:
 
-| Function       | Definition     | Example     |
-| :------------- | :----------: | -----------: |
+| Function       | Definition     | Example      |
+| :------------- | :------------: | -----------: |
 |  Mainline | Test the main functions of the application   | Can a user login with proper credentials? |
 | Usability   | Test the basic usability of the application | Can a user easily navigate through the application using the provided navigation tools? |
 | Accessibility | Test the accessibility of the application | Can vision-impaired users use the system? |
@@ -56,7 +55,7 @@ A user can:
 In addition to the use cases described above, ensure that conditions are valid throughout game play. For example, ensuring the conditions of a game are correct for all corner cases (e.g. are consecutive Event effects being applied correctly? Is contributed System Health being calculated and applied correctly?)
 
 # Testing Strategy
-Below are some suggestions for tools to use.
+Below are suggestions for useful tools.
 
 ## Cross-Browser Testing
-Dev tools can be used to view the browser in different resolutions. To toggle dev tools in your browser: `Ctrl + Shift + I`. External applications can also be used.
+Dev tools can be used to view the browser in different resolutions. To toggle responsive design mode in your browser: `Ctrl + Shift + M` to view the application in a responsive design mode. You can switch the device views and view the application in various resolutions.
