@@ -50,9 +50,9 @@ A user can:
 * Cancel a Trade.
 * Purchase Accomplishments with Resources during Purchase phase.
 * Discard Accomplishments during Discard phase.
-* In the case of Victory, display winners on Victory screen.
-* In the case of Defeat or Victory, display Mars Log on the screen in descending order
-* Take an exit survey at the end of the 
+* In the case of Victory, view winners on Victory screen.
+* In the case of Defeat or Victory, review the Mars Log on the screen in descending order
+* Take an exit survey at the end of the game.
 
 In addition to the use cases described above, ensure that conditions are valid throughout game play. For example, ensuring the conditions of a game are correct for all corner cases (e.g. are consecutive Event effects being applied correctly? Is contributed System Health being calculated and applied correctly?)
 
