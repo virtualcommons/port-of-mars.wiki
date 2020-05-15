@@ -55,4 +55,8 @@ A user can:
 
 In addition to the use cases described above, ensure that conditions are valid throughout game play. For example, ensuring the conditions of a game are correct for all corner cases (e.g. are consecutive Event effects being applied correctly? Is contributed System Health being calculated and applied correctly?)
 
+# Testing Strategy
+Below are some suggestions for tools to use.
 
+## Cross-Browser Testing
+Dev tools can be used to view the browser in different resolutions. To toggle dev tools in your browser: `Ctrl + Shift + I`. External applications can also be used.
