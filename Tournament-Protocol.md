@@ -23,3 +23,21 @@ yarn cli:prod tournament round emails --tournamentRoundId 6
 ```
 
 This creates an `emails.txt` csv file to use for creating an email to send out.
+
+### create new scheduled tournament round date
+
+```
+% yarn cli tournament round date --tournamentRoundId 6 --date "2020-10-02T15:00:00-07:00"
+```
+
+Creates a new scheduled TournamentRoundDate for round ID 6 at October 2, 2020 at 3PM local Arizona time.
+
+## Transition to a new round 
+
+1. backup db via `yarn backupdb`
+2. create new tournament round with appropriate intro and exit survey URLs as needed
+3. identify user ids to create invitations for the new tournament round
+4. invite users to tournament round
+5. export emails
+6. create new TournamentRoundDate 
+7. send emails to all newly invited users
