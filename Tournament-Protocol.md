@@ -7,7 +7,7 @@
 ### Create a new tournament round
 
 ```
-yarn cli:prod tournament round create --tournamentName main
+yarn cli:prod tournament round create --tournamentName main --introSurveyUrl=https://asu.qualtrics.etc --numberOfGameRounds=11
 ```
 
 ### Create a set of invites for users
