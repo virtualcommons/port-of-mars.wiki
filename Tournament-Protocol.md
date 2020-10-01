@@ -7,7 +7,7 @@
 ### Create a new tournament round
 
 ```
-yarn cli:prod tournament round --tournamentName main
+yarn cli:prod tournament round create --tournamentName main
 ```
 
 ### Create a set of invites for users
