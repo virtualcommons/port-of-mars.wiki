@@ -4,6 +4,17 @@
 - Subsequent round on Friday (or continuing round 1 depending on participation)
 - final tournament champion round will either be Friday or the following week
 
+## Transition to a new round 
+
+1. backup db via `yarn backupdb`
+2. create new tournament round with appropriate intro and exit survey URLs and numberOfGameRounds as needed (see below)
+3. identify user ids to create invitations for the new tournament round
+4. invite users to tournament round
+5. export emails
+6. create new TournamentRoundDate 
+7. send emails to all newly invited users
+
+## yarn cli commands
 ### Create a new tournament round
 
 ```
@@ -32,12 +43,3 @@ This creates an `emails.txt` csv file to use for creating an email to send out.
 
 Creates a new scheduled TournamentRoundDate for round ID 6 at October 2, 2020 at 3PM local Arizona time.
 
-## Transition to a new round 
-
-1. backup db via `yarn backupdb`
-2. create new tournament round with appropriate intro and exit survey URLs as needed
-3. identify user ids to create invitations for the new tournament round
-4. invite users to tournament round
-5. export emails
-6. create new TournamentRoundDate 
-7. send emails to all newly invited users
