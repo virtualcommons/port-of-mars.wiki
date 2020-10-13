@@ -43,3 +43,14 @@ This creates an `emails.txt` csv file to use for creating an email to send out.
 
 Creates a new scheduled TournamentRoundDate for round ID 6 at October 2, 2020 at 3PM local Arizona time.
 
+### change the maximum number of connections
+
+Edit `server/deploy/settings.template.json` (if you want to make a permanent change for version control) and just change `keys/settings.json`
+
+Then exec into the server container and run
+
+```
+% yarn cli:prod settings reload
+```
+
+to save your new settings
