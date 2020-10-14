@@ -7,9 +7,8 @@ Wednesday, 10/21 at 7:00pm PST
 Thursday, 10/22 at 3:00pm PST
 Thursday, 10/22 at 7:00pm PST
 
-- create new tournament
-- deactivate old tournament
-- create new tournament round
+- create new tournament and deactivate existing tournaments
+- create new tournament round with intro + exit survey URLs and appropriate number of game rounds
 - create new tournament round dates
 - create hasParticipated tournament round invites for all participants in the earlier Pilot Test
 
