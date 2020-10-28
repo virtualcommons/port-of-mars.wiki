@@ -1,9 +1,11 @@
-# Create new tournament
+# Set up a new tournament
+
+## create the tournament shell
 
 1. Create a new tournament via `yarn cli:prod tournament create --tournamentName "Fall 2020 Mars Madness"`
 2. Create the first tournament round with appropriate intro/exit survey URLs, numberOfGameRounds (see below)
 
-# Add a subsequent round (2+) and invite eligible participants
+## add the next round and invite eligible participants from the previous round
 
 1. backup db via `yarn backupdb`
 2. create new tournament round with appropriate intro and exit survey URLs and numberOfGameRounds as needed (see below)
