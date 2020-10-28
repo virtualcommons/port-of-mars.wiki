@@ -32,7 +32,7 @@ Thursday, 10/22 at 7:00pm PST
 ### Create a new tournament round
 
 ```
-yarn cli:prod tournament round create --tournamentName main --introSurveyUrl=https://asu.qualtrics.etc --numberOfGameRounds=11
+yarn cli:prod tournament round create --tournamentId <pk> --introSurveyUrl=https://asu.qualtrics.etc --numberOfGameRounds=11
 ```
 
 ### Create a set of invites for users
