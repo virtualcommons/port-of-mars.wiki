@@ -1,18 +1,29 @@
 ## Mars Madness Fall 2020
 
-Tuesday, 10/20 at 3:00pm PST
-Tuesday, 10/20 at 7:00pm PST
-Wednesday, 10/21 at 3:00pm PST
-Wednesday, 10/21 at 7:00pm PST
-Thursday, 10/22 at 3:00pm PST
-Thursday, 10/22 at 7:00pm PST
+### 1st Round
 
+- Tuesday, 10/20 at 3:00pm PST
+- Tuesday, 10/20 at 7:00pm PST
+- Wednesday, 10/21 at 3:00pm PST
+- Wednesday, 10/21 at 7:00pm PST
+- Thursday, 10/22 at 3:00pm PST
+- Thursday, 10/22 at 7:00pm PST
+
+### 2nd Round
+
+- Tuesday, 10/27 at 1500 PST
+
+### 3rd Round (final)
+
+- Thursday, 10/29 at 1900 PST
+
+### Initialization
 - create new tournament and deactivate existing tournaments
 - create new tournament round with intro + exit survey URLs and appropriate number of game rounds
 - create new tournament round dates
-- create hasParticipated tournament round invites for all participants in the earlier Pilot Test
+- create tournament round invites with hasParticipated=True for all prior participants in the earlier Pilot Test to prevent them from participating in this current round.
 
-## Pilot Test Tournament Schedule Fall 2020
+## Pilot Test Tournament Fall 2020
 
 - Initial start, Wednesday September 30th at 3pm and 7pm Arizona time
 - Subsequent round on Friday (or continuing round 1 depending on participation)
