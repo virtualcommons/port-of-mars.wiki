@@ -2,12 +2,9 @@
 
 ### 1st Round
 
-- Tuesday, 10/20 at 3:00pm PST
-- Tuesday, 10/20 at 7:00pm PST
-- Wednesday, 10/21 at 3:00pm PST
-- Wednesday, 10/21 at 7:00pm PST
-- Thursday, 10/22 at 3:00pm PST
-- Thursday, 10/22 at 7:00pm PST
+- Tuesday, 10/20 at 3:00pm PST, 7:00pm PST
+- Wednesday, 10/21 at 3:00pm PST, 7:00pm PST
+- Thursday, 10/22 at 3:00pm PST, 7:00pm PST
 
 ### 2nd Round
 
