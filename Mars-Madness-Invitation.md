@@ -1,0 +1,10 @@
+Mars wants YOU!
+
+Ever wonder what it would be like to live on another planet? Port of Mars is a fun, game-based social science experiment set in the first human community on the Red Planet.
+
+Sign up to play and participate in the Mars Madness Tournament, scheduled for March 2021. Once registered, you’ll receive details in early March on how to join the tournament. 
+
+To sign up, go to: https://portofmars.asu.edu/
+
+*At this time, the Mars Madness Tournament is only open to ASU undergraduate students
+
