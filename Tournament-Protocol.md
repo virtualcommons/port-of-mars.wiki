@@ -4,6 +4,7 @@
 
 1. Create a new tournament via `yarn cli:prod tournament create --tournamentName "Fall 2020 Mars Madness"`
 2. Create the first tournament round with appropriate intro/exit survey URLs, numberOfGameRounds (see below)
+3. Set `isSignUpEnabled` to false in `keys/settings.json` to prevent users from going to the generic `thanks for signing up!` SignedUp page.
 
 ## add the next round and invite eligible participants from the previous round
 
