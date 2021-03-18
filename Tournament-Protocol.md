@@ -58,6 +58,21 @@ Then exec into the server container and run
 
 to save your new settings
 
+### SQL participant management queries
+
+find users who have signed up but haven't participated yet (for reminder emails)
+
+```
+> select email, name from "user" where id > 31 and "isActive"=true and email is not null and id not in (select "userId" from "tournament_round_invite" where "hasParticipated"=true and "tournamentRoundId"=6);
+```
+
+
+### Mars Madness Spring 2021
+
+- M-F, 3/15 - 3/19 at 3pm & 7pm Arizona time
+
+
+
 ## Mars Madness Fall 2020
 
 ### 1st Round
