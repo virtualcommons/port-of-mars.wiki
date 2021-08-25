@@ -18,6 +18,15 @@
 In the future it would be nice to have a tournament admin dashboard to perform some / all of these tasks from a web UI.
 
 ## yarn cli commands
+
+### Finalize an incomplete game
+
+```
+yarn cli:prod game finalize --gameId <gameId>
+```
+
+Changes a games status from incomplete to victory/failure depending on game events.
+
 ### Create a new tournament round
 
 ```
