@@ -23,3 +23,21 @@
 ##### Tournament
 
 ##### Victory Points
+
+# Game concepts
+
+## Overview
+
+## Phases
+
+### New Round
+
+### Mars Event
+
+### Investment
+
+### Trade
+
+### Purchase
+
+### Discard
