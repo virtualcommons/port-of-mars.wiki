@@ -26,7 +26,13 @@
 
 ##### Victory Points
 
-# Game concepts
+# Tournament
+
+## Invite
+
+## Tournament Round
+
+# Game
 
 ## Overview
 
@@ -55,3 +61,7 @@ In the purchase phase players can purchase accomplishment cards which give playe
 ### Discard
 
 In the discard phase players can discard any purchasable accomplishment cards (accomplishment cards that they have not purchased but could). In the new round phase new random accomplishment cards will be added to the list of purchasable accomplishment cards to replace the ones the player discarded.
+
+## Rounds
+
+A game in Port of Mars consists of between eight and twelve rounds. The exact number of rounds is unknown to the player
