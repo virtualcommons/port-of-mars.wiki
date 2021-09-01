@@ -14,7 +14,7 @@ A player's inventory is how many units of culture, government, finance, legacy a
 
 ##### Investment
 
-A player's investment is how many units of culture, government, finance, legacy, science and system they allocated in their time block allocation in the investment phase
+A player's investment is how many units of culture, government, finance, legacy, science and system health they allocated in their time block allocation in the investment phase
 
 ##### Invite
 
