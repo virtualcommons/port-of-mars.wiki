@@ -62,7 +62,11 @@ System health describes the condition of your environment in Port of Mars. Syste
 
 ##### Tournament
 
+A contest. Games in Port of Mars are part of a tournament. Players that play in one round of a tournament may advance to subsequent tournament rounds based on their invitation rules. 
+
 ##### Victory Points
+
+The level of personal accomplishment a player has achieved through the purchase of accomplishment cards or by other means.
 
 # Tournament
 
