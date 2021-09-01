@@ -14,8 +14,12 @@
 
 ##### Resource
 
+##### Role
+
 ##### Round
 
 ##### System Health
 
 ##### Tournament
+
+##### Victory Points
