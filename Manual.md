@@ -2,25 +2,63 @@
 
 ##### Accomplishment Card
 
+Accomplishment card can be purchased by resources and contribute to a players victory points.
+
 ##### Chat
+
+Players in Port of Mars can chat with one another in the chat box.
 
 ##### Inventory
 
+A player's inventory is how many units of culture, government, finance, legacy and science they possess.
+
 ##### Investment
+
+A player's investment is how many units of culture, government, finance, legacy and science they acquired from their time block allocation in the investment phase
 
 ##### Mars Event
 
+A Mars event is a phenomenon that occurs in the [Mars Event](https://github.com/virtualcommons/port-of-mars/wiki/Manual#mars-event-1) phase of the game.  It may require players to take some action (such as vote) or it may just be message describing how the environment on Mars has changed. Lower system health levels result in additional Mars events in a given round.  
+
 ##### Mars Log
+
+The Mars log summarizes the events that have occurred over the course of the game such as contributions to system health and what accomplishment cards have been purchased. 
 
 ##### Phase
 
+The stage a round of a game is in. See the [game phase](https://github.com/virtualcommons/port-of-mars/wiki/Manual/#phases) section for details
+
 ##### Resource
+
+An asset type. There are five different resource types in Port of Mars:
+
+- culture
+- finance
+- government
+- legacy
+- science
+
+Units of a resource can be acquired from Mars events, time blocks allocations in the investment phase and trade in the trade phase.
 
 ##### Role
 
+The class of character the player plays as. There are five player classes in Port of Mars
+
+- Curator
+- Entrepreneur
+- Pioneer
+- Politician
+- Researcher
+
+with different characteristics.
+
 ##### Round
 
+The number of full investment, trade, purchase, discard, Mars event cycles a player has currently completed or is underway in. A game in Port of Mars consists of between eight and twelve rounds - the exact number is unknown to all players.
+
 ##### System Health
+
+System health describes the condition of your environment in Port of Mars. System health at 100 and if it falls to zero all players die.
 
 ##### Tournament
 
