@@ -16,6 +16,10 @@ A player's inventory is how many units of culture, government, finance, legacy a
 
 A player's investment is how many units of culture, government, finance, legacy and science they acquired from their time block allocation in the investment phase
 
+##### Invite
+
+A call to participant in particular round of a Port of Mars tournament. Invitations also include tournament rules about how players may advance to subsequent rounds as well as a code of conduct. 
+
 ##### Mars Event
 
 A Mars event is a phenomenon that occurs in the [Mars Event](https://github.com/virtualcommons/port-of-mars/wiki/Manual#mars-event-1) phase of the game.  It may require players to take some action (such as vote) or it may just be message describing how the environment on Mars has changed. Lower system health levels result in additional Mars events in a given round.  
@@ -68,15 +72,9 @@ A contest. Games in Port of Mars are part of a tournament. Players that play in 
 
 The level of personal accomplishment a player has achieved through the purchase of accomplishment cards or by other means.
 
-# Tournament
-
-## Invite
-
-## Tournament Round
-
 # Game
 
-## Overview
+A game in Port of Mars consists of many rounds investing, trading, purchasing, discarding and reacting to Mars events. Chance and player actions impact system health. If system health falls to zero all players die. Players that manage to survive a number of rounds may advance to subsequent tournament rounds by criteria outlined in the invitation you received to play the game.
 
 ## Phases
 
