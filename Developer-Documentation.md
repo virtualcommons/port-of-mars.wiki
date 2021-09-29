@@ -32,6 +32,22 @@ This step generates intermediate mostly long form data.
 
 Once the entire tournament has been run and we want to aggregate data and combine it with the survey data (currently from Qualtrics) we need to convert it into wide form and manipulate its structure. This code is in https://github.com/virtualcommons/port-of-mars-analysis
 
+Entry point is `main.R`
+
+TODO: tournament_dir should probably be a parameter, max_game_rounds should be part of the GameMetadata https://github.com/virtualcommons/port-of-mars/issues/721
+
+`GameMetadata` should be read in from some kind of summary file and then incorporated into game.R `game_metadata_expand` which produces the "codebook" describing the data columns and what they mean.
+
+IMPORTANT: The `survey_cultural_renames`, `survey_round_begin_renames`, `survey_round_end_renames` data structures in https://github.com/virtualcommons/port-of-mars-analysis/blob/c48147011d3854d75e12e8b8d9947faf2e32e912/R/survey.R#L14 will need to be updated when the Qualtrics survey changes (any new questions, reordered questions, etc)
+
+
+
+
+
+
+
+
+
 
 
 
