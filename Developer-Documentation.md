@@ -8,3 +8,32 @@ In the server container:
 2. `% yarn typeorm migration:run`
 
 Commit the entity changes and generated migration together.
+
+
+### Data analysis and export
+
+Entry point is currently [exportData](https://github.com/virtualcommons/port-of-mars/blob/a43e95fd827f6e344cd6aa02c3e2dd29d8dec208/server/src/cli.ts#L42) in https://github.com/virtualcommons/port-of-mars/blob/main/server/src/cli.ts
+
+The general flow is to query all game events and players given the constraints (list of ids, min / from date) and then run a series of Summarizers over them.
+
+The entire Mars Event deck is serialized by the TakenStateSnapshot that captures the entire state of the game at the beginning of the game. Currently TakenStateSnapshot only runs at the beginning of the game.
+
+The Summarizers iterate over the querysets and generate CSVs based on the data within, usually by applying game events, in order, to a fresh GameState and then serializing the results.
+
+`GameEventSummarizer` emits a CSV where each line has the serialized game event, the game state before the event was applied, the game state after the event was applied, and the role that generated the event. NOTE: to support flexible group sizes this will need to be changed to a player ID, with a server ID sentinel value indicating that the server generated the event.
+
+`AccomplishmentSummarizer` emits the static set of Accomplishments (in-code / in-memory) at the time of data export as a CSV. This may need to be versioned and/or moved into the DB to support differing sets of Accomplishments across different runs of the Port of Mars https://github.com/virtualcommons/port-of-mars/issues/719
+
+#### R analysis workflow
+
+The post-processing data workflow developed by @cpritcha runs a series of R functions over the raw CSVs in `/dump`. The entry point is https://github.com/virtualcommons/port-of-mars/blob/a43e95fd827f6e344cd6aa02c3e2dd29d8dec208/analytics/R/export.R
+
+
+
+
+
+
+
+
+
+
