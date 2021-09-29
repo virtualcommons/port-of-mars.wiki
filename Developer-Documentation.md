@@ -28,6 +28,9 @@ The Summarizers iterate over the querysets and generate CSVs based on the data w
 
 The post-processing data workflow developed by @cpritcha runs a series of R functions over the raw CSVs in `/dump`. The entry point is https://github.com/virtualcommons/port-of-mars/blob/a43e95fd827f6e344cd6aa02c3e2dd29d8dec208/analytics/R/export.R
 
+This step generates intermediate mostly long form data. 
+
+Once the entire tournament has been run and we want to aggregate data and combine it with the survey data (currently from Qualtrics) we need to convert it into wide form and manipulate its structure. This code is in https://github.com/virtualcommons/port-of-mars-analysis
 
 
 
