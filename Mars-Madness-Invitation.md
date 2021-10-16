@@ -10,6 +10,10 @@ To sign up, go to: https://portofmars.asu.edu/
 
 *At this time, the Mars Madness Tournament is only open to ASU undergraduate students
 
+Generic:
+![Mars Wants You](https://github.com/virtualcommons/port-of-mars/wiki/images/promotional-mars-wants-you.png)
+
+March 2021:
 ![Mars Tournament](https://user-images.githubusercontent.com/22534/109124894-ab298200-7708-11eb-92b1-55f7301119e9.jpg)
 
 ### Past Participants Invitation
