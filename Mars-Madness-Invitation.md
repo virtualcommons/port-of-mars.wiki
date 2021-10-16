@@ -1,26 +1,12 @@
-### General Invitation
-
-Mars wants YOU!
-
-Ever wonder what it would be like to live on another planet? Port of Mars is a fun, game-based social science experiment set in the first human community on the Red Planet.
-
-Sign up to play and participate in the Mars Madness Tournament, scheduled for March 2021. Once registered, you’ll receive details in early March on how to join the tournament. 
-
-To sign up, go to: https://portofmars.asu.edu/
-
-*At this time, the Mars Madness Tournament is only open to ASU undergraduate students
-
-Generic:
+Generic Image:
 ![Mars Wants You](https://github.com/virtualcommons/port-of-mars/wiki/images/promotional-mars-wants-you.png)
 
-March 2021:
+March 2021 Image:
 ![Mars Tournament](https://user-images.githubusercontent.com/22534/109124894-ab298200-7708-11eb-92b1-55f7301119e9.jpg)
 
 ### Current Email Blast Invitation (AMDF)
 ```
-<a href='https://portofmars.asu.edu'><img src='https://github.com/virtualcommons/port-of-mars/wiki/images/promotional-mars-wants-you.png' /></a>
-
-<h1>Mars wants YOU!</h1>
+<a href='https://portofmars.asu.edu'><img width="640" src='https://github.com/virtualcommons/port-of-mars/wiki/images/promotional-mars-wants-you.png' alt='Mars wants YOU!'/></a>
 <p>
 Ever wonder what it would be like to live on another planet?
 </p>
@@ -28,7 +14,7 @@ Ever wonder what it would be like to live on another planet?
 <em><b>Port of Mars</b></em> is a game set in the first human community on the Red Planet. It's also a science experiment to help future human space missions succeed.
 </p>
 <p>
-<a href='https://portofmars.asu.edu'>Sign up to play</a> <em>Port of Mars</em> in the <b>Mars Madness Tournament</b> at https://portofmars.asu.edu. The Mars Madness Tournament is currently scheduled for late October 2021. You'll receive more details about the tournament via email on when the games will be held after registering.
+<a href='https://portofmars.asu.edu'>Sign up to play</a> <em>Port of Mars</em> in the <b>Mars Madness Tournament</b> at https://portofmars.asu.edu. The next <b>Mars Madness Tournament</b> is currently scheduled for late October 2021. You'll receive more details about the tournament via email after registering.
 </p>
 <p>
 You can watch a short trailer of the game at:
