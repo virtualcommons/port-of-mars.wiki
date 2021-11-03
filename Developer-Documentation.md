@@ -9,6 +9,10 @@ In the server container:
 
 Commit the entity changes and generated migration together.
 
+### Modify settings
+
+1. Edit settings in `keys/settings.json` 
+2. Run `yarn cli settings reload` in the server container e.g., `docker-compose exec server yarn cli settings reload`
 
 ### Data analysis and export
 
