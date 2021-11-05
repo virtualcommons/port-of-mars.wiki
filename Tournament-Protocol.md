@@ -77,12 +77,22 @@ find users who have signed up but haven't participated yet (for reminder emails)
 > select email, name from "user" where id > 31 and "isActive"=true and email is not null and id not in (select "userId" from "tournament_round_invite" where "hasParticipated"=true and "tournamentRoundId"=6);
 ```
 
+# Past tournaments
 
-### Mars Madness Spring 2021
+## Mars Madness November 2021
 
-- M-F, 3/15 - 3/19 at 3pm & 7pm Arizona time
+### Round 1
 
+M-F, 11/8 - 11/12 at 3pm & 7pm Arizona time
 
+## Mars Madness Spring 2021
+
+### Round 1
+M-F, 3/15 - 3/19 at 3pm & 7pm Arizona time
+
+### Round 2
+
+3/22
 
 ## Mars Madness Fall 2020
 
