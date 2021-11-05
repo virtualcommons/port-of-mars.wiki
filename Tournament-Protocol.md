@@ -3,8 +3,10 @@
 ## create the tournament shell
 
 1. Create a new tournament via `yarn cli:prod tournament create --tournamentName "Fall 2020 Mars Madness"`
-2. Create the first tournament round with appropriate intro/exit survey URLs, numberOfGameRounds (see below)
-3. Set `isSignUpEnabled` to false in `keys/settings.json` to prevent users from going to the generic `thanks for signing up!` SignedUp page.
+2. Create the first tournament round with appropriate intro/exit survey URLs, numberOfGameRounds e.g., `% yarn cli:prod tournament round create --tournamentId <pk> --introSurveyUrl=https://asu.qualtrics.etc --exitSurveyUrl=https://foo --numberOfGameRounds=27`
+3. Create scheduled tournament round dates: `% yarn cli:prod tournament round date --tournamentRoundId 6 --date "2020-10-02T15:00:00-07:00"`
+4. Set `isSignUpEnabled` to false in `keys/settings.json` to prevent users from going to the generic `thanks for signing up!` SignedUp page and run `% yarn cli:prod settings reload` to get it to take effect
+5. Test
 
 ## add the next round and invite eligible participants from the previous round
 
