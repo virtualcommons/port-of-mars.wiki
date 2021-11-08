@@ -21,14 +21,6 @@ In the future it would be nice to have a tournament admin dashboard to perform s
 
 ## yarn cli commands
 
-### Finalize an incomplete game
-
-```
-yarn cli:prod game finalize --gameId <gameId>
-```
-
-Changes a games status from incomplete to victory/failure depending on game events.
-
 ### Create a new tournament round
 
 ```
@@ -76,6 +68,14 @@ find users who have signed up but haven't participated yet (for reminder emails)
 ```
 > select email, name from "user" where id > 31 and "isActive"=true and email is not null and id not in (select "userId" from "tournament_round_invite" where "hasParticipated"=true and "tournamentRoundId"=6);
 ```
+
+### Finalize an incomplete game
+
+```
+yarn cli:prod game finalize --gameId <gameId>
+```
+
+Changes a games status from incomplete to victory/failure depending on game events.
 
 # Past tournaments
 
