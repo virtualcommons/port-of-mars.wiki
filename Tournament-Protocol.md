@@ -11,11 +11,11 @@
 ## add the next round and invite eligible participants from the previous round
 
 1. backup db via `yarn backupdb`
-2. create new tournament round with appropriate intro and exit survey URLs and numberOfGameRounds as needed (see below)
-6. create new scheduled tournament round dates for tournament round
-3. find eligible participants (top N point scorers from all games ending in victory) and select their user ids
-4. create tournament round invitations for the user ids in #3
-5. export email addresses for invited participants and send them all an email inviting them to participate in the new round
+2. create new tournament round with appropriate intro and exit survey URLs and numberOfGameRounds as needed. Second round and later has a different introSurveyUrl but the same exitSurveyUrl
+3. create new scheduled tournament round dates for tournament round
+4. find eligible participants (top N point scorers from all games ending in victory) and select their user ids
+5. create tournament round invitations for the user ids selected in the previous step
+6. export email addresses for invited participants and send them all an email inviting them to participate in the new round (ideally as a mailchimp segment?)
 
 In the future it would be nice to have a tournament admin dashboard to perform some / all of these tasks from a web UI.
 
