@@ -30,7 +30,7 @@ yarn cli:prod tournament round create --tournamentId <pk> --introSurveyUrl=https
 ### Create a set of invites for users
 
 ```
-yarn cli:prod tournament round invite --tournamentRoundId 6 --usersIds 10 11 12 13 14 15
+yarn cli:prod tournament round invite --tournamentRoundId 6 --userIds 10 11 12 13 14 15
 ```
 
 ### Export emails of invitees for a tournament round
