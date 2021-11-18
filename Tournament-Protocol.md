@@ -67,6 +67,13 @@ Then exec into the server container and run
 
 to save your new settings
 
+## Data export
+
+```
+% ./dump.sh prod # all games
+% ./dump.sh prod --ids 1 2 4 6 # game matching ids
+```
+
 ### SQL participant management queries
 
 find users who have signed up but haven't participated yet (for reminder emails)
