@@ -19,6 +19,12 @@
 
 In the future it would be nice to have a tournament admin dashboard to perform some / all of these tasks from a web UI.
 
+## Championship Round
+
+1. Confirm individually via bcc email with all prospective players that they can attend the approved time slot.
+2. Set up invitations
+3. Create a Google Calendar invite with a hidden invite list to help them keep track of the timing - should also consider putting the "Add to calendar" button prominently in the player dashboard for the championship round.
+
 ## yarn cli commands
 
 ### Create a new tournament round
