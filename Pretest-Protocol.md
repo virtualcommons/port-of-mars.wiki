@@ -2,7 +2,7 @@
 
 Follow these steps to try out the software on our [staging server](https://staging.portofmars.asu.edu/).
 
-1. Go to https://alpha.portofmars.asu.edu using Chrome or Firefox. **Our web app does not currently work on Safari.**
+1. Go to https://staging.portofmars.asu.edu using Chrome or Firefox. **Our web app does not currently work on Safari.**
 
 2. Click on the **checkbox** to **Enable Test Mode**. After you have enabled tested mode, enter a username you'd expect to be reasonably unique into the text field. If this username has been previously used, it may have data associated with it, i.e., finished the tutorial or completed some games. For a "clean" user experience, you may need to make your selected username more unique.
 
