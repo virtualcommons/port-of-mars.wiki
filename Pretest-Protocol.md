@@ -1,6 +1,6 @@
 # Port of Mars Pretesting Protocol
 
-Follow these steps to try out the software on our [staging server](https://alpha.portofmars.asu.edu/).
+Follow these steps to try out the software on our [staging server](https://staging.portofmars.asu.edu/).
 
 1. Go to https://alpha.portofmars.asu.edu using Chrome or Firefox. **Our web app does not currently work on Safari.**
 
@@ -8,10 +8,9 @@ Follow these steps to try out the software on our [staging server](https://alpha
 
 [ ![login](https://www.dropbox.com/s/1a514npc4th9iyn/login.png?raw=true) ](https://www.dropbox.com/s/1a514npc4th9iyn/login.png?raw=true)
 
+3. After signing in with a new user, you should be directed to watch the Port of Mars Tutorial video.
 
-3. After signing in with a new user, you should be automatically redirected to take the Port of Mars Tutorial. **You must complete the tutorial and correctly answer all quiz questions before you will be able to proceed to a game.** The tutorial usually takes between 20-40 minutes to complete.
-
-4. When you've completed the tutorial and quiz you will be redirected to a player dashboard where you will be able to join the waiting lobby to participate in a game. Click on the green `Ready to Launch - Join the Waiting Lobby` button when you are ready to join a game.
+4. When you've completed the tutorial you will be redirected to a player dashboard where you will be able to join the waiting lobby to participate in a game. Click on the green `Ready to Launch - Join the Waiting Lobby` button when you are ready to join a game.
 
 [ ![dashboard](https://www.dropbox.com/s/0n3sqszu5ehylps/dashboard.png?raw=true) ](https://www.dropbox.com/s/0n3sqszu5ehylps/dashboard.png?raw=true)
 
