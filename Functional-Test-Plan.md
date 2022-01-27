@@ -97,5 +97,7 @@ The development team utilizes GitHub's issue tracker to keep a list of issues re
 ## Cross-Browser Testing
 Dev tools can be used to view the browser in different resolutions. To toggle responsive design mode in your browser: `Ctrl + Shift + M` to view the application in a responsive design mode. You can switch the device views and view the application in various resolutions.
 
+https://www.browserling.com/
+
 ## Frontend Performance Testing
 * [Page Speed](https://developers.google.com/speed) : add-on by Google; evaluates the web page and provides suggestions to minimize loading time; makes web page retrieval quicker when users access web pages using Google search engine. 
