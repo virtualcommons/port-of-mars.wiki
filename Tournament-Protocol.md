@@ -71,7 +71,7 @@ to save your new settings
 
 ```
 % ./dump.sh prod # all games
-% ./dump.sh prod --ids 1 2 4 6 # game matching ids
+% ./dump.sh prod --tournamentRoundId 11 # dumps all games for the given tournament round 
 ```
 
 ### SQL participant management queries
@@ -92,20 +92,25 @@ Changes a games status from incomplete to victory/failure depending on game even
 
 # Past tournaments
 
+## Mars Madness February 2022
+
+### Schedule
+
+Round 1: Wednesday 2022-02-23 to Sunday 2022-02-27 3pm + 7pm Arizona time
+
+Round 2: Tuesday 2022-02-28 7pm Arizona time
+
+Round 3: Thursday 2022-03-02 7pm Arizona time
+
 ## Mars Madness November 2021
 
-### Round 1
-
-M-F, 11/8 - 11/12 at 3pm & 7pm Arizona time
+Round 1: M-F, 11/8 - 11/12 at 3pm & 7pm Arizona time
+Round 2: 2021-11-16 7pm Arizona time
 
 ## Mars Madness Spring 2021
 
-### Round 1
-M-F, 3/15 - 3/19 at 3pm & 7pm Arizona time
-
-### Round 2
-
-3/22
+Round 1: M-F, 3/15 - 3/19 at 3pm & 7pm Arizona time
+Round 2: 3/22 7pm Arizona time
 
 ## Mars Madness Fall 2020
 
