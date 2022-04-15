@@ -1,5 +1,11 @@
 # Set up a new tournament
 
+## tournament messaging data flow
+
+![image](https://user-images.githubusercontent.com/22534/163539932-7591fdea-5663-4d69-988d-ccdcf56930b0.png)
+
+Diagram by @chrstngyn
+
 ## create the tournament shell
 
 1. Create a new tournament via `yarn cli:prod tournament create --tournamentName "Fall 2020 Mars Madness"`
