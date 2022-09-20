@@ -78,7 +78,7 @@ To help with building UI layouts, I use this [interactive reference tool](https:
 Tailwind has good documentation for their grid utilities here: https://tailwindcss.com/docs/grid-template-columns
 
 ### Responsive UI
-If a page is designed to have multiple columns or a more complex layout on desktops, I recommend using grids to define layouts and necessary breakpoints to shift the elements when the dimensions of the screen get smaller. Typically, I use devtools to test different screen sizes to ensure menus are showing/hiding properly and columns and rows are resizing themselves according to the screen size. You can also opt to use flexbox properties to optimize the UI for repsonsiveness; however, I have found that using grids is much more intuitive and gives me better results.
+If a page is designed to have multiple columns or a more complex layout on desktops, I recommend using grids to define layouts and necessary breakpoints to shift the elements when the dimensions of the screen get smaller. Typically, I use devtools to test different screen sizes to ensure menus are showing/hiding properly and columns and rows are resizing themselves according to the screen size. You can also opt to use flexbox properties to optimize the UI for responsiveness; however, I have found that using grids is much more intuitive and gives me better results.
 
 At the time when this is written, a responsive UI is important for the onboarding workflow. Users will still be required to play the actual game on a laptop.
 
