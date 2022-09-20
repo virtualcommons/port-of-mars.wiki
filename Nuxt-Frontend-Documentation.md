@@ -60,7 +60,7 @@ Although I have listed style here, it is not recommended to include the `<style>
 contains components that are reused throughout the application. These base components would be imported as <base-button></base-button>. Good components are designed such that they can be reused in multiple scenarios, and developers do not have to know how they work internally before using them. More broadly, components should be open for extension, but closed for modification.
 
 ### composables/
-Composable files should be prefixed by use followed by the word that describes the purpose of the functions that live in the composable. For example:
+Composable files should be prefixed by _use_ followed by the word that describes the purpose of the functions that live in the composable. For example:
 
 `composables/useValidation.ts`
 This composable contains functions that we need to reuse to validate form fields.
