@@ -26,7 +26,7 @@ Unit test framework powered by Vite
 # Codebase Structure
 ### tailwind.config.ts
 
-[Content Configuration](https://tailwindcss.com/docs/content-configuration)
+### [Content Configuration](https://tailwindcss.com/docs/content-configuration)
 Configure all paths that use tailwind utilities in the content section of the config file, which should also include the HTML entry point if applicable.
 
 ### [Theme Configuration](https://tailwindcss.com/docs/theme)
