@@ -57,7 +57,7 @@ Although I have listed style here, it is not recommended to include the `<style>
 
 ## Naming Conventions
 ### components/base/
-contains components that are reused throughout the application. These base components would be imported as <base-button></base-button>. Good components are designed such that they can be reused in multiple scenarios, and developers do not have to know how they work internally before using them. More broadly, components should be open for extension, but closed for modification.
+contains components that are reused throughout the application. These base components would be imported as `<base-button></base-button>`. Good components are designed such that they can be reused in multiple scenarios, and developers do not have to know how they work internally before using them. More broadly, _**components should be open for extension, but closed for modification**_.
 
 ### composables/
 Composable files should be prefixed by _use_ followed by the word that describes the purpose of the functions that live in the composable. For example:
