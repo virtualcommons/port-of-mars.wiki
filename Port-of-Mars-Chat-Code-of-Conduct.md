@@ -1,4 +1,4 @@
-You must be 18 or older and a current undergraduate student at Arizona State University to participate in the Port of Mars research study.
+You must be 18 or older to participate in the Port of Mars research study.
 
 In the Port of Mars game you can chat with other participants. By signing the consent form to participate in this study you consent to:
 
