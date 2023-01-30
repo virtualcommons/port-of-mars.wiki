@@ -3,18 +3,5 @@ Port of Mars is an interdisciplinary research project sponsored by the [Interpla
 
 
 ## Use Cases
-A user can:
 
-1. Sign in with their ASUrite sign in information.
-1. Learn the rules of the game via a tutorial that prefaces actual gameplay.
-1. Chat with other players in every phase of a round in the game.
-1. View their profile statistics.
-1. View a log of the history of events that has transpired during the duration of the game.
-1. Invest timeblocks to increase upkeep during the investment phase of the game.
-1. Invest timeblocks to purchase influence cards during the investment phase of the game.
-1. Trade accomplishment cards with other players during trading phase of the game.
-1. Purchase accomplishment cards with influence cards during the accomplishment purchase phase of the game.
-1. Discard accomplishment cards during the discard phase of the game.
-1. View the final results and stats at the end of the game.
-1. Take an exit survey at the end of the game.
-
+[Functional-Test-plan#use-cases](https://github.com/virtualcommons/port-of-mars/wiki/Functional-Test-Plan#use-cases)
