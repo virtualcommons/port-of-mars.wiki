@@ -1,5 +1,5 @@
 ## Project Description
-You are 5 residents at Port of Mars, the first long term habitat on the planet. Your mission is to stay alive and achieve the accomplishments you came to the planet to do. Each round you have 10 time blocks that you can invest in maintenance of the shared infrastructure (upkeep) or buying influence in specific areas. Each round the upkeep level declines due to wear and tear, and without any investment by the residents, the Upkeep will be reduced to zero in a few rounds.
+Port of Mars is an interdisciplinary research project sponsored by the [Interplanetary Initiative](https://interplanetary.asu.edu/) at [Arizona State University](https://www.asu.edu/). Its original incarnation was designed and implemented as a physical card game for 5 players. This application is a digital version of the Port of Mars card game that serves as a scalable and evolving research testbed to study collective action.
 
 
 ## Use Cases
