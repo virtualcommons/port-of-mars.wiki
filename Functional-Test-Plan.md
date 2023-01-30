@@ -28,31 +28,46 @@ Testing the Port of Mars application will focus on the following high-level func
 ## Use Cases
 A user can:
 
-* Access and use the Port of Mars application across all browsers and resolutions greater and including iPad.
-* Access and use the Port of Mars application if they are visually impaired.
-* Login with ASUrite credentials.
-* View and sign consent form with a valid email.
-* Verify their email.
-* Pass tutorial quiz and complete tutorial.
-* Complete all required surveys.
-* View their profile statistics and action items on the player dashboard.
-* Join a game.
-* Play with functional Bots in the case that another player is deemed idle.
-* Use chat to communicate with other players in every phase of a round in the game.
-* View a log of the history of events that have transpired during the duration of the game.
-* Click 'Ready to Advance' to set their readiness.
-* Draw the correct amount of Events based on the System Health.
-* Vote during and Event requiring player interaction.
-* Invest time blocks to increase System Health during the Investment phase of the game.
-* Invest time blocks to purchase Resources (Culture/Science/Legacy/Finance/Government) during the investment phase of the game.
-* Trade altruistically (1-0 or 0-1 trades).
-* Send a Trade to other players during Trade phase.
-* Cancel a Trade.
-* Purchase Accomplishments with Resources during Purchase phase.
-* Discard Accomplishments during Discard phase.
-* In the case of Victory, view winners on Victory screen.
-* In the case of Defeat or Victory, review the Mars Log on the screen in descending order
-* Take an exit survey at the end of the game.
+
+|   | Onboarding Requirements |
+| - | ----------- |
+| 1 | Access and use the Port of Mars application across all browsers and resolutions greater and including iPad |
+| 2 | Access and use the Port of Mars application if they are visually impaired |
+| 3 | Sign up/Sign back in with a Google or Facebook account |
+| 4 | View and sign consent form with a valid email |
+| 5 | Verify their email |
+
+|   | Lobby Requirements |
+| - | ----------- |
+| 1 | Join the game lobby/dashboard page after consenting and verifying their email |
+| 2 | See a list of active waiting rooms |
+| 3 | Rejoin a game automatically from the lobby if they have an ongoing game that was exited out of |
+| 4 | Join an existing room, create a new one, or start a game alone with bots |
+| 5 | When inside a waiting room, start a game with bots or vote ready if not the leader |
+| 6 | Visually see that a game is starting with a short timer when reaching max capacity (5 players) |
+
+|   | Game Requirements |
+| - | ----------- |
+| 1 | Join a game from the lobby |
+| 2 | Be replaced by a temporary bot if deemed idle |
+| 3 | Can reset idle timer and play again by clicking on a modal |
+| 4 | Use chat to communicate with other players in every phase of a round in the game (besides during 'Solar Flare' event |
+| 5 | Use the report button on a chat message to report a player for abuse of the CoC |
+| 6 | View a log of the history of events that have transpired during the duration of the game in the 'Mars Log' |
+| 7 | Click 'Ready to Advance' to set their readiness |
+| 8 | Draw the correct amount of Events based on the System Health |
+| 9 | Vote during an event requiring player interaction |
+| 10 | See Mars Event effects applied as described |
+| 11 | Invest time blocks to increase System Health during the investment phase of the game |
+| 12 | Invest time blocks to purchase Resources at the correct price during the investment phase of the game |
+| 13 | Trade altruistically (1-0 or 0-1 trades) |
+| 14 | Send a Trade to other players during Trade phase |
+| 15 | Cancel or accept a trade |
+| 16 | Purchase Accomplishments with Resources during Purchase phase |
+| 17 | Discard Accomplishments during Discard phase |
+| 18 | In the case of Victory, view winners on Victory screen |
+| 19 | In the case of Defeat or Victory, review the Mars Log on the screen in descending order |
+| 20 | Press a button to exit to the game lobby, and is not logged out in doing so |
 
 In addition to the use cases described above, ensure that conditions are valid throughout game play. For example, ensuring the conditions of a game are correct for all corner cases (e.g. are consecutive Event effects being applied correctly? Is contributed System Health being calculated and applied correctly?)
 
