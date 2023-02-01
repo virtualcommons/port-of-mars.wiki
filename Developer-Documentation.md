@@ -87,7 +87,7 @@ At this point you should be able to test the Port of Mars by visiting `http://lo
 
 <br><br><br>
 
-# Actions
+# Operations
 
 ## Database Migrations
 
