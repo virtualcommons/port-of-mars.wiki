@@ -16,6 +16,8 @@
 
 - Vue Devtools for [chrome](https://chrome.google.com/webstore/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd?hl=en) or [firefox](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
 
+<br>
+
 ## Clone the Repo and Install Dependencies
 
 Clone the repository
@@ -44,6 +46,8 @@ $ yarn # install all of the dependencies in client/package.json into client/node
 $ cd ../server
 $ yarn # install all of the dependencies in server/package.json into client/node_modules
 ```
+
+<br>
 
 ## Build the Codebase
 
@@ -80,6 +84,8 @@ $ docker-compose exec server bash # open a bash shell into the server container
 ```
 
 At this point you should be able to test the Port of Mars by visiting `http://localhost:8081` in your browser.
+
+<br><br><br>
 
 # Actions
 
@@ -131,6 +137,8 @@ Done in 1.75s.
 
 Changes to the schema and migrations should be committed together to keep things in sync.
 
+<br>
+
 ## Test Suite
 
 Server tests: https://github.com/virtualcommons/port-of-mars/tree/master/server/tests
@@ -143,11 +151,15 @@ You can run all of the tests via
 $ make test
 ```
 
+<br>
+
 ## Additional Make Targets
 
 ` make docker-compose.yml` generates the `docker-compose.yml` from templates and can be re-run to apply any changes in these templates.
 
 `make browser` requires the `open-url-in-container` Firefox extension: https://addons.mozilla.org/en-US/firefox/addon/open-url-in-container/
+
+<br>
 
 ## Deployment
 
@@ -167,6 +179,8 @@ $ ./configure prod
 $ make deploy
 ```
 
+<br>
+
 ## CLI
 
 The server can be interacted with through a command line interface which contains various utility commands such as exporting data, modifying user data, etc. It can be accessed with the following (on the serve container)
@@ -178,6 +192,8 @@ The server can be interacted with through a command line interface which contain
 # usage
 % yarn cli [options] [command]
 ```
+
+<br>
 
 ## Data Analysis and Export
 
@@ -232,12 +248,15 @@ TODO: tournament_dir should probably be a parameter, max_game_rounds should be p
 
 IMPORTANT: The `survey_cultural_renames`, `survey_round_begin_renames`, `survey_round_end_renames` data structures in [https://github.com/virtualcommons/port-of-mars-analysis/blob/c48147011d3854d75e12e8b8d9947faf2e32e912/R/survey.R#L14](https://github.com/virtualcommons/port-of-mars-analysis/blob/c48147011d3854d75e12e8b8d9947faf2e32e912/R/survey.R#L14) will need to be updated when the Qualtrics survey changes (any new questions, reordered questions, etc)
 
+<br><br><br>
+
 # System Architecture
 
 This diagram gives a general idea of the application structure:
 
 ![Port of Mars Application Architecture Diagram](https://user-images.githubusercontent.com/46429375/215897405-92d0dfde-9321-4f9b-8614-9e67aa1cd430.jpg)
 
+<br><br><br>
 
 # Client
 
@@ -252,6 +271,8 @@ Port of Mars currently uses [Bootstrap-Vue](https://bootstrap-vue.org/docs) whic
 
 In order to maintain consistency in styling, bootstrap-vue components and [bootstrap 'helper classes'](https://getbootstrap.com/docs/4.0/components/) are used first. Then, if additional styling is needed, use scoped styles within the component file or [global styles](https://github.com/virtualcommons/port-of-mars/tree/main/client/src/stylesheets) if it is shared across components.
 
+<br>
+
 ## Pages and Routing
 
 Port of Mars is a [Single-page application](https://developer.mozilla.org/en-US/docs/Glossary/SPA).
@@ -260,17 +281,25 @@ The main, 'top level' pages of the application are located in `client/src/views/
 
 Pages are generally composed of multiple reusable components, creating a heirarchical structure.
 
+<br>
+
 ## Components
 
 Components are defined in `client/src/components/` and are then organized by concern, typically corresponding to a page or in `global/` if used by multiple pages.
+
+<br>
 
 ## Store
 
 The majority of application data is maintained in a [global state](https://github.com/virtualcommons/port-of-mars/tree/main/client/src/store), eliminating the need for a complex web of components passing data back and forth. [Vuex](https://vuex.vuejs.org/) is used as a state management library.
 
+<br>
+
 ## API Client
 
 The [client API](https://github.com/virtualcommons/port-of-mars/tree/main/client/src/api) provides a clean interface with the server-side API. For non-game-related components, AJAX requests are sent to the server to either send or retrieve data and either store data in the global state or return it. For game-related components, the [Colyseus client API](https://docs.colyseus.io/colyseus/client/client/) is used to synchronize game state between the client and the server.
+
+<br><br><br>
 
 # Shared
 
@@ -278,11 +307,15 @@ The `shared` directory in the project contains code that is used by both the cli
 
 This includes [shared application settings](https://github.com/virtualcommons/port-of-mars/blob/main/shared/src/settings.ts), some utility functions, and most notably: type definitions shared between the client and server.
 
+<br><br><br>
+
 # Server
 
 ## Entities
 
 Entities defined in `server/src/entity/` are Typescript classes that map to a table in the database. Port of Mars uses [TypeORM](https://typeorm.io/) as an object-relational mapper which provides an interface for defining schema and querying the database in Typescript. The official docs will often be found to be lacking so a better reference exists at https://orkhan.gitbook.io/typeorm/docs.
+
+<br>
 
 ## Services
 
@@ -290,7 +323,7 @@ Services defined in `server/src/services/` contain the majority of logic on the 
 
 ### Settings
 
-The `Settings` services interfaces with a [Redis](https://redis.io/docs/) instance, which is used for dynamic application settings (configuration that we want to be able to change at runtime).
+The `Settings` service interfaces with a [Redis](https://redis.io/docs/) instance, which is used for dynamic application settings (configuration that we want to be able to change at runtime).
 
 ### Persistence and Replay
 
@@ -298,9 +331,13 @@ The `Persistence` service is responsible for storing on-going game data in the f
 
 The `Replay` service, on the other hand, simulates games stored by `Persistence` by re-hydrating the game state and reapplying the events in order. This is how games are exported for further analysis.
 
+<br>
+
 ## Routes
 
 `server/src/routes` contains [Express](https://expressjs.com/en/4x/api.html) endpoints that handle requests from the client by calling a service that usually either returns or updates data. Routes should generally not implement any logic and should delegate to services, only worrying about error handling.
+
+<br>
 
 ## Rooms (Game Server)
 
@@ -316,11 +353,15 @@ The bulk of the game logic is structured in `Commands` that execute `GameEvents`
 
 The lobby logic is relatively simple so is all contained within the lobby state and lobby room classes.
 
+<br>
+
 ## Tests
 
 `server/tests/` contains a suite of automated functional and unit tests that are written using the [Jest](https://jestjs.io/docs/getting-started) framework. We aim for coverage of the most important functionality of the application, i.e. game functionality (is the game state correctly modified after each event?), replay (is a game stored and simulated correctly?), registration (can a user go through the full process of signing up?), etc.
 
 These tests are run automatically when pushing to the upstream repository but can be run locally as well with `make test`.
+
+<br><br><br>
 
 # Reference Docs
 
