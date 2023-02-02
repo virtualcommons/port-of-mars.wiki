@@ -25,7 +25,7 @@ Clone the repository
 $ git clone https://github.com/virtualcommons/port-of-mars.git
 ```
 
-Since Port of Mars uses docker to containerize the application, you will need to install dependencies locally in order to get rid of `module not found` errors and get access to code completion, etc.
+Since Port of Mars uses docker to containerize the application, you will encounter issues with unknown modules. One way to get around this and have access to code completion is to install dependencies on the host/locally.
 
 Install node, npm, and yarn with [Node Version Manager](https://github.com/nvm-sh/nvm) (recommended)
 ```bash
@@ -42,9 +42,9 @@ Install project dependencies
 ```bash
 $ cd port-of-mars # make sure you are in the project directory
 $ cd client
-$ yarn # install all of the dependencies in client/package.json into client/node_modules
+$ yarn --frozen-lockfile # install all of the dependencies in client/package.json into client/node_modules
 $ cd ../server
-$ yarn # install all of the dependencies in server/package.json into client/node_modules
+$ yarn --frozen-lockfile # frozen-lockfile ensures that the lockfile will not change from what the container generated and that package versions will be the same
 ```
 
 <br>
