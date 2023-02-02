@@ -14,7 +14,41 @@
 
 ### VSCode Plugin Setup
 
-TODO: plugin setup, maybe include a `.vscode/settings.json` with defaults
+With the monorepo (project root) opened as a workspace in VSCode, Vetur will struggle to find `tsconfig.json`.
+
+To solve this add a file `vetur.config.js` to the project root:
+```javascript
+module.exports = {
+  projects: [
+    {
+      root: "./client",
+      package: "./package.json",
+      tsconfig: "./tsconfig.json"
+    }
+  ]
+};
+```
+
+The following VSCode settings will configure the prettier extension to to use the project config and format JS, TS, and Vue files on save.
+
+`.vscode/settings.json` in the project root
+```json
+{
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": false,
+  "prettier.configPath": ".prettierrc",
+  "[typescript]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[vue]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}
+```
 
 ### Browser Plugins
 
@@ -145,7 +179,17 @@ Changes to the schema and migrations should be committed together to keep things
 
 ## Linting/Formatting
 
-TODO: lint/format yarn scripts reference
+In addition to the workflow, you can run [Prettier](https://prettier.io/docs/en/index.html) and [ESLint](https://eslint.org/docs/latest/) locally with:
+
+```bash
+$ docker-compose exec client bash
+% yarn lint # runs eslint, checking for potential issues in the code
+% yarn style # runs prettier, checking for formatting
+# the same can be done for the server
+$ docker-compose exec server bash
+% yarn lint
+% yarn style
+```
 
 <br>
 
