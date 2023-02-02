@@ -54,6 +54,13 @@ The following VSCode settings will configure the prettier extension to to use th
 
 - Vue Devtools for [chrome](https://chrome.google.com/webstore/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd?hl=en) or [firefox](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
 
+### Git Blame Ignore Revisions
+
+Being able to see git history is extremely useful in understanding a codebase or specific piece of code. This can be done on Github, with `git blame` or in your editor with something like Gitlens. Large changes that provide no context (formatting, for example) can be ignored with `git blame --ignore-rev`. In order to have Gitlens and `git blame` ignore these revisions by default add the `.git-blame-ignore-revs` file, which indexes commit hashes we want to ignore, to your git config with:
+```bash
+$ git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
+
 <br>
 
 ## Clone the Repo and Install Dependencies
