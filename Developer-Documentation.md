@@ -12,6 +12,10 @@
 - [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) - blame annotations and more for git
 - [Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare) - collaboration
 
+### VSCode Plugin Setup
+
+TODO: plugin setup, maybe include a `.vscode/settings.json` with defaults
+
 ### Browser Plugins
 
 - Vue Devtools for [chrome](https://chrome.google.com/webstore/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd?hl=en) or [firefox](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
@@ -136,6 +140,12 @@ Done in 1.75s.
 ```
 
 Changes to the schema and migrations should be committed together to keep things in sync.
+
+<br>
+
+## Linting/Formatting
+
+TODO: lint/format yarn scripts reference
 
 <br>
 
