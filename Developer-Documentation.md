@@ -103,11 +103,13 @@ $ docker-compose exec server bash # open a bash shell into the server container
 
 At this point you should be able to test the Port of Mars by visiting `http://localhost:8081` in your browser.
 
-<br>
-
 ## Installing Dependencies Locally
 
-Since Port of Mars uses docker to containerize the application, `node_modules` will only exist inside the containers and you will encounter issues with unknown modules. One way to get around this and have access to code completion is to mirror dependencies on the host/locally.
+Since Port of Mars uses docker to containerize the application, `node_modules` will only exist inside the containers and you will encounter issues with unknown modules. 
+
+VSCode has some support for developing within containers: https://code.visualstudio.com/docs/devcontainers/containers that you can customize so that library dependencies in your editor resolve properly.
+
+Another way to get around this and have access to code completion is to mirror dependencies on the host/locally which we'll go over below:
 
 Install node, npm, and yarn with [Node Version Manager](https://github.com/nvm-sh/nvm) (recommended)
 ```bash
