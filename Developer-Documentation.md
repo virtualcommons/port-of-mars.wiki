@@ -2,7 +2,7 @@
 
 ## Development Environment
 
-First, if you haven't already, clone the repository:
+First clone the repository if you haven't already:
 ```bash
 $ git clone https://github.com/virtualcommons/port-of-mars.git
 ```
@@ -22,7 +22,7 @@ Additionally, you can alias docker compose to something easier to type since it 
 
 `% alias doc="docker compose"`
 
-To set up a development environment that starts a hot-reloading client and server, run:
+In the root directory of the port-of-mars repository, run:
 
 ```bash
 $ ./configure dev
@@ -30,7 +30,11 @@ $ make secrets # create secrets for the database
 $ make         # create a new docker-compose.yml and build client and server docker images
 ```
 
-If this completes successfully you will be able to bring up all necessary services (client, server, database, redis) with `docker-compose up -d`
+If this completes successfully running your basic:
+
+`% docker-compose up -d`
+
+will bring up all the services (client, server, database, redis). At this point you should be able to access your local instance of Port of Mars at http://localhost:8081
 
 ### Initialize the database
 
