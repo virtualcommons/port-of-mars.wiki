@@ -11,18 +11,11 @@ $ git clone https://github.com/virtualcommons/port-of-mars.git
 
 These instructions are intended for Linux / MacOS (less tested on MacOS; please submit an issue or PR if you encounter any problems) and assume you have recent versions of [Docker](https://docs.docker.com/engine/install/#server) and [Docker Compose](https://docs.docker.com/compose/install/) installed on your system (you may also need to install [make](https://www.gnu.org/software/make/)).
 
-Recent versions of docker and docker compose have replaced `docker-compose with the subcommand `docker compose`.
-
-```bash
-% echo -e '#!/bin/bash\ndocker compose "$@"' >> /usr/bin/docker-compose
-% chmod +x /usr/bin/docker-compose
-```
-
-Additionally, you can alias docker compose to something easier to type since it will be frequently used, for example:
+You might want to alias docker compose to something easier to type since it will be frequently used, for example:
 
 `% alias doc="docker compose"`
 
-In the root directory of the port-of-mars repository, run:
+In the root directory of your cloned port-of-mars repository, run:
 
 ```bash
 $ ./configure dev
