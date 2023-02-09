@@ -1,19 +1,28 @@
 # Setup
 
-## Development Environment
-
 First clone the repository if you haven't already:
 ```bash
 $ git clone https://github.com/virtualcommons/port-of-mars.git
 ```
 
-## Build the Codebase
+## Build the codebase (CLI)
 
-These instructions are intended for Linux / MacOS (less tested on MacOS; please submit an issue or PR if you encounter any problems) and assume you have recent versions of [Docker](https://docs.docker.com/engine/install/#server) and [Docker Compose](https://docs.docker.com/compose/install/) installed on your system (you may also need to install [make](https://www.gnu.org/software/make/)).
+These instructions use the Linux / macOS command line. We haven't tried this yet on the Windows Subsystem for Linux so if you successfully get that working please [let us know by submitting an issue](https://github.com/virtualcommons/port-of-mars/issues/new) with the details. Same goes with any bugs or problems you encounter with these instructions of course!
+
+You will also need a recent version of [Docker](https://docs.docker.com/engine/install/#server) installed as well as [make](https://www.gnu.org/software/make/).
 
 You might want to alias docker compose to something easier to type since it will be frequently used, for example:
 
 `% alias doc="docker compose"`
+
+### macOS instructions
+
+macOS has some pretty ancient CLI tooling that won't cut it to build this application (like, bash 3.x etc... come on, mac!). In order to build and run port of mars from the command line we'll need to upgrade them. We've tested this using [macports](https://macports.org) but [homebrew](https://brew.sh/) should also work. You'll also need [XCode and the XCode Command Line Tools](https://developer.apple.com/downloads/).
+
+1. Download and install [macports](https://www.macports.org/install.php).
+2. Follow the macports [install XCode and the XCode Command Line Tools guide here](https://guide.macports.org/#installing.xcode)
+
+### configure + build the docker images
 
 In the root directory of your cloned port-of-mars repository, run:
 
@@ -23,11 +32,20 @@ $ make secrets # create secrets for the database
 $ make         # create a new docker-compose.yml and build client and server docker images
 ```
 
-If this completes successfully running your basic:
+If this completes successfully then you'll be able to bring up all the containers with the usual:
 
-`% docker-compose up -d`
+`% docker compose up -d`
 
-will bring up all the services (client, server, database, redis). At this point you should be able to access your local instance of Port of Mars at http://localhost:8081
+to start all the services (client, server, database, redis). At this point you should be able to access your local instance of Port of Mars at http://localhost:8081
+
+This is a hot-reloading server so any changes to the client should automagically get deployed and made visible without doing anything. If you do run into problems though or need to rebuild your container images, the following commands are often helpful:
+
+```
+% docker compose restart server # server|client|db|redis or whatever service name in docker-compose.yml you want to restart
+% docker compose down # bring down all services and clean them up / remove them
+% docker compose build --pull # rebuild container images (run docker compose up -d to recreate them afterwards)
+% docker compose exec server bash # enter the running server container (or replace server with any service name defined in docker-compose.yml)
+```
 
 ### Initialize the database
 
@@ -42,33 +60,7 @@ $ docker compose exec server bash # open a bash shell into the server container
 
 At this point you should be able to test the Port of Mars by visiting `http://localhost:8081` in your browser.
 
-## Installing Dependencies Locally
-
-Since Port of Mars uses docker to containerize the application, `node_modules` will only exist inside the containers and you will encounter issues with unknown modules. 
-
-VSCode has some support for developing within containers: https://code.visualstudio.com/docs/devcontainers/containers that you can customize so that library dependencies in your editor resolve properly.
-
-Another way to get around this and have access to code completion is to mirror dependencies on the host/locally which we'll go over below:
-
-Install node, npm, and yarn with [Node Version Manager](https://github.com/nvm-sh/nvm) (recommended)
-```bash
-$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
-$ source ~/.bashrc # for bash shell, alternatively close and re-open the terminal
-$ nvm install lts/gallium # install node 16 lts and npm
-$ nvm use lts/gallium
-# check to make sure everything worked
-$ node --version # should be v16.x.x
-$ npm --version
-$ npm install -g yarn # finally, install yarn with npm
-```
-
-Install project dependencies
-```bash
-$ cd port-of-mars # make sure you are in the project root
-# install packages from the lockfiles generated by the containers
-$ for dir in {client,server,shared} ; do (cd "$dir" && yarn install --frozen-lockfile) ; done
-```
-# Local Development / IDE Configuration
+## Development Environment
 
 [VSCode](https://code.visualstudio.com/) is recommended as a primary editor/IDE for this project due to native plugin support for Vue/Typescript as well as LiveShare which lets you easily collaborate with each other.
 
@@ -117,6 +109,33 @@ The following VSCode settings will configure the prettier extension to to use th
 }
 ```
 
+## Installing Dependencies Locally
+
+Since Port of Mars uses docker to containerize the application, `node_modules` will only exist inside the containers and you will encounter issues with unknown modules. 
+
+VSCode has some support for developing within containers: https://code.visualstudio.com/docs/devcontainers/containers that you can customize so that library dependencies in your editor resolve properly.
+
+Another way to get around this and have access to code completion is to mirror dependencies on the host/locally which we'll go over below:
+
+Install node, npm, and yarn with [Node Version Manager](https://github.com/nvm-sh/nvm) (recommended)
+```bash
+$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+$ source ~/.bashrc # for bash shell, alternatively close and re-open the terminal
+$ nvm install lts/gallium # install node 16 lts and npm
+$ nvm use lts/gallium
+# check to make sure everything worked
+$ node --version # should be v16.x.x
+$ npm --version
+$ npm install -g yarn # finally, install yarn with npm
+```
+
+Install project dependencies
+```bash
+$ cd port-of-mars # make sure you are in the project root
+# install packages from the lockfiles generated by the containers
+$ for dir in {client,server,shared} ; do (cd "$dir" && yarn install --frozen-lockfile) ; done
+```
+
 ### Browser Plugins
 
 - Vue Devtools for [chrome](https://chrome.google.com/webstore/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd?hl=en) or [firefox](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
@@ -144,9 +163,9 @@ This will generate a new file in `migrations/` with `up()` and `down()` methods 
 
 If we want to create an empty migration (for example, to perform a data cleaning migration), we can use the [`typeorm migration:create` command](https://typeorm.io/migrations#creating-a-new-migration) instead.
 
-### Display or run data migrations
+### Display or run migrations
 
-To display or run database migrations (for schema changes etc.) use `yarn typeorm` commands e.g., `migration:show` and `migration:run`
+To display or run database migrations (for schema changes etc.) use `yarn typeorm migration:show` and `yarn typeorm migration:run`
 
 Example:
 
@@ -183,22 +202,20 @@ Changes to the schema and migrations should be committed together to keep things
 In addition to the workflow, you can run [Prettier](https://prettier.io/docs/en/index.html) and [ESLint](https://eslint.org/docs/latest/) locally with:
 
 ```bash
-$ docker-compose exec client bash
+$ docker compose exec client bash
 % yarn lint # runs eslint, checking for potential issues in the code
 % yarn style # runs prettier, checking for formatting
 # the same can be done for the server
-$ docker-compose exec server bash
+$ docker compose exec server bash
 % yarn lint
 % yarn style
 ```
 
-<br>
-
 ## Test Suite
 
-Server tests: https://github.com/virtualcommons/port-of-mars/tree/master/server/tests
+Server tests: https://github.com/virtualcommons/port-of-mars/tree/main/server/tests
 
-Client tests: https://github.com/virtualcommons/port-of-mars/tree/master/client/tests
+Client tests: https://github.com/virtualcommons/port-of-mars/tree/main/client/tests
 
 You can run all of the tests via
 
@@ -206,15 +223,11 @@ You can run all of the tests via
 $ make test
 ```
 
-<br>
-
 ## Additional Make Targets
 
 ` make docker-compose.yml` generates the `docker-compose.yml` from templates and can be re-run to apply any changes in these templates.
 
 `make browser` requires the `open-url-in-container` Firefox extension: https://addons.mozilla.org/en-US/firefox/addon/open-url-in-container/
-
-<br>
 
 ## Deployment
 
@@ -234,11 +247,9 @@ $ ./configure prod
 $ make deploy
 ```
 
-<br>
-
 ## CLI
 
-The server can be interacted with through a command line interface which contains various utility commands such as exporting data, modifying user data, etc. It can be accessed with the following (on the serve container)
+You can interact with the server through a basic command line interface tool with various utility commands: exporting data, modifying user data, etc. Enter the server container, e.g., `docker compose exec server bash` then `yarn cli <command>`. In production you'll need to run `yarn cli:prod <command>`
 
 ```bash
 # list available subcommands
@@ -248,13 +259,11 @@ The server can be interacted with through a command line interface which contain
 % yarn cli [options] [command]
 ```
 
-<br>
-
 ## Data Analysis and Export
 
 ### Exporting Data
 
-Data can be exported from the database with the `dump.sh` script and pass in the required `tournamentRoundId` parameter and optional game ids `gids` (numbers separated by spaces). Note that *open beta* games fall under the same `tournamentRoundId`, which may vary depending on the state of the database. 
+Data can be exported from the database with the `dump.sh` script. You must pass in a required `tournamentRoundId` parameter and optional game ids `gids` (numbers separated by spaces). Note that *open beta* games should all fall under the same open beta `tournamentRoundId`, which may vary depending on the state of the database.
 
 Example:
 
@@ -303,7 +312,8 @@ TODO: tournament_dir should probably be a parameter, max_game_rounds should be p
 
 IMPORTANT: The `survey_cultural_renames`, `survey_round_begin_renames`, `survey_round_end_renames` data structures in [https://github.com/virtualcommons/port-of-mars-analysis/blob/c48147011d3854d75e12e8b8d9947faf2e32e912/R/survey.R#L14](https://github.com/virtualcommons/port-of-mars-analysis/blob/c48147011d3854d75e12e8b8d9947faf2e32e912/R/survey.R#L14) will need to be updated when the Qualtrics survey changes (any new questions, reordered questions, etc)
 
-<br><br><br>
+***
+
 
 # System Architecture
 
@@ -311,7 +321,7 @@ This diagram gives a general idea of the application structure:
 
 ![Port of Mars Application Architecture Diagram](https://user-images.githubusercontent.com/46429375/215897405-92d0dfde-9321-4f9b-8614-9e67aa1cd430.jpg)
 
-<br><br><br>
+***
 
 # Client
 
@@ -326,8 +336,6 @@ Port of Mars currently uses [Bootstrap-Vue](https://bootstrap-vue.org/docs) whic
 
 In order to maintain consistency in styling, bootstrap-vue components and [bootstrap 'helper classes'](https://getbootstrap.com/docs/4.0/components/) are used first. Then, if additional styling is needed, use scoped styles within the component file or [global styles](https://github.com/virtualcommons/port-of-mars/tree/main/client/src/stylesheets) if it is shared across components.
 
-<br>
-
 ## Pages and Routing
 
 Port of Mars is a [Single-page application](https://developer.mozilla.org/en-US/docs/Glossary/SPA).
@@ -336,33 +344,23 @@ The main, 'top level' pages of the application are located in `client/src/views/
 
 Pages are generally composed of multiple reusable components, creating a heirarchical structure.
 
-<br>
-
 ## Components
 
 Components are defined in `client/src/components/` and are then organized by concern, typically corresponding to a page or in `global/` if used by multiple pages.
-
-<br>
 
 ## Store
 
 The majority of application data is maintained in a [global state](https://github.com/virtualcommons/port-of-mars/tree/main/client/src/store), eliminating the need for a complex web of components passing data back and forth. [Vuex](https://vuex.vuejs.org/) is used as a state management library.
 
-<br>
-
 ## API Client
 
 The [client API](https://github.com/virtualcommons/port-of-mars/tree/main/client/src/api) provides a clean interface with the server-side API. For non-game-related components, AJAX requests are sent to the server to either send or retrieve data and either store data in the global state or return it. For game-related components, the [Colyseus client API](https://docs.colyseus.io/colyseus/client/client/) is used to synchronize game state between the client and the server.
-
-<br><br><br>
 
 # Shared
 
 The `shared` directory in the project contains code that is used by both the client and the server and is duplicated on each when building the application.
 
 This includes [shared application settings](https://github.com/virtualcommons/port-of-mars/blob/main/shared/src/settings.ts), some utility functions, and most notably: type definitions shared between the client and server.
-
-<br><br><br>
 
 # Server
 
@@ -392,8 +390,6 @@ The `Replay` service, on the other hand, simulates games stored by `Persistence`
 
 `server/src/routes` contains [Express](https://expressjs.com/en/4x/api.html) endpoints that handle requests from the client by calling a service that usually either returns or updates data. Routes should generally not implement any logic and should delegate to services, only worrying about error handling.
 
-<br>
-
 ## Rooms (Game Server)
 
 Both the main game and the lobby/waiting room are [Colyseus Rooms](https://docs.colyseus.io/colyseus/server/room/).
@@ -408,7 +404,7 @@ The bulk of the game logic is structured in `Commands` that execute `GameEvents`
 
 The lobby logic is relatively simple so is all contained within the lobby state and lobby room classes.
 
-<br>
+***
 
 ## Tests
 
@@ -416,8 +412,10 @@ The lobby logic is relatively simple so is all contained within the lobby state 
 
 These tests are run automatically when pushing to the upstream repository but can be run locally as well with `make test`.
 
-<br><br><br>
+
+***
+
 
 # Reference Docs
 
-see: [port-of-mars/wiki/Technology-Stack](https://github.com/virtualcommons/port-of-mars/wiki/Technology-Stack)
+see also: [port-of-mars/wiki/Technology-Stack](https://github.com/virtualcommons/port-of-mars/wiki/Technology-Stack)
