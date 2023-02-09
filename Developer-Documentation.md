@@ -7,66 +7,6 @@ First, if you haven't already, clone the repository:
 $ git clone https://github.com/virtualcommons/port-of-mars.git
 ```
 
-[VSCode](https://code.visualstudio.com/) is recommended as a primary editor/IDE for this project due to the plugin support for Vue/Typescript as well as tooling for collaboration.
-
-### Recommended VSCode Plugins
-
-- [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur) - Vue 2 language features
-- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) and [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) - code linting/formatting
-- [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) - blame annotations and more for git
-- [Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare) - collaboration
-
-### VSCode Plugin Setup
-
-With the monorepo (project root) opened as a workspace in VSCode, Vetur will struggle to find `tsconfig.json`.
-
-To solve this add a file `vetur.config.js` to the project root:
-```javascript
-module.exports = {
-  projects: [
-    {
-      root: "./client",
-      package: "./package.json",
-      tsconfig: "./tsconfig.json"
-    }
-  ]
-};
-```
-
-The following VSCode settings will configure the prettier extension to to use the project config and format JS, TS, and Vue files on save.
-
-`.vscode/settings.json` in the project root
-```json
-{
-  "editor.tabSize": 2,
-  "editor.formatOnSave": true,
-  "editor.formatOnPaste": false,
-  "prettier.configPath": ".prettierrc",
-  "[typescript]": {
-      "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[javascript]": {
-      "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[vue]": {
-      "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }
-}
-```
-
-### Browser Plugins
-
-- Vue Devtools for [chrome](https://chrome.google.com/webstore/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd?hl=en) or [firefox](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-
-### Git Blame Ignore Revisions
-
-Being able to see git history is extremely useful in understanding a codebase or specific piece of code. This can be done on Github, with `git blame` or in your editor with something like Gitlens. Large changes that provide no context (formatting, for example) can be ignored with `git blame --ignore-rev`. In order to have Gitlens and `git blame` ignore these revisions by default add the `.git-blame-ignore-revs` file, which indexes commit hashes we want to ignore, to your git config with:
-```bash
-$ git config blame.ignoreRevsFile .git-blame-ignore-revs
-```
-
-<br>
-
 ## Build the Codebase
 
 These instructions are intended for Linux / MacOS (less tested on MacOS; please submit an issue or PR if you encounter any problems) and assume you have recent versions of [Docker](https://docs.docker.com/engine/install/#server) and [Docker Compose](https://docs.docker.com/compose/install/) installed on your system (you may also need to install [make](https://www.gnu.org/software/make/)).
@@ -130,7 +70,63 @@ $ cd port-of-mars # make sure you are in the project root
 $ for dir in {client,server,shared} ; do (cd "$dir" && yarn install --frozen-lockfile) ; done
 ```
 
-<br><br><br>
+[VSCode](https://code.visualstudio.com/) is recommended as a primary editor/IDE for this project due to the plugin support for Vue/Typescript as well as tooling for collaboration.
+
+### Recommended VSCode Plugins
+
+- [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur) - Vue 2 language features
+- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) and [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) - code linting/formatting
+- [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) - blame annotations and more for git
+- [Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare) - collaboration
+
+### VSCode Plugin Setup
+
+With the monorepo (project root) opened as a workspace in VSCode, Vetur will struggle to find `tsconfig.json`.
+
+To solve this add a file `vetur.config.js` to the project root:
+```javascript
+module.exports = {
+  projects: [
+    {
+      root: "./client",
+      package: "./package.json",
+      tsconfig: "./tsconfig.json"
+    }
+  ]
+};
+```
+
+The following VSCode settings will configure the prettier extension to to use the project config and format JS, TS, and Vue files on save.
+
+`.vscode/settings.json` in the project root
+```json
+{
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": false,
+  "prettier.configPath": ".prettierrc",
+  "[typescript]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[vue]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}
+```
+
+### Browser Plugins
+
+- Vue Devtools for [chrome](https://chrome.google.com/webstore/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd?hl=en) or [firefox](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
+
+### Git Blame Ignore Revisions
+
+Being able to see git history is extremely useful in understanding a codebase or specific piece of code. This can be done on Github, with `git blame` or in your editor with something like Gitlens. Large changes that provide no context (formatting, for example) can be ignored with `git blame --ignore-rev`. In order to have Gitlens and `git blame` ignore these revisions by default add the `.git-blame-ignore-revs` file, which indexes commit hashes we want to ignore, to your git config with:
+```bash
+$ git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
 
 # Operations
 
