@@ -5,22 +5,29 @@ First clone the repository if you haven't already:
 $ git clone https://github.com/virtualcommons/port-of-mars.git
 ```
 
-## Build the codebase (CLI)
+## Build the codebase: Linux CLI
 
-These instructions use the Linux / macOS command line. We haven't tried this yet on the Windows Subsystem for Linux so if you successfully get that working please [let us know by submitting an issue](https://github.com/virtualcommons/port-of-mars/issues/new) with the details. Same goes with any bugs or problems you encounter with these instructions of course!
+These instructions assume you're familiar with the Linux / macOS command line. They *might* work on a Windows Subsystem for Linux setup + Docker engine but we don't have the resources to test that so if you get that working please let us know [by submitting an issue](https://github.com/virtualcommons/port-of-mars/issues/new) or [posting in GitHub discussions](https://github.com/virtualcommons/port-of-mars/discussions/new?category=general) with the relevant details.
 
-You will also need a recent version of [Docker](https://docs.docker.com/engine/install/#server) installed as well as [make](https://www.gnu.org/software/make/).
+Base dependencies:
+
+1. An up-to-date version of [Docker](https://docs.docker.com/engine/install/#server) installed as well as [make](https://www.gnu.org/software/make/).
+2. The [gettext package](https://www.gnu.org/software/gettext/) for [envsubst](https://www.gnu.org/software/gettext/manual/html_node/envsubst-Invocation.html). Usually this is already available on a base Linux install.
 
 You might want to alias docker compose to something easier to type since it will be frequently used, for example:
 
-`% alias doc="docker compose"`
+`$ alias doc="docker compose"`
 
-### macOS instructions
+#### macOS specific install instructions
 
 macOS has some pretty ancient CLI tooling that won't cut it to build this application (like, bash 3.x etc... come on, mac!). In order to build and run port of mars from the command line we'll need to upgrade them. We've tested this using [macports](https://macports.org) but [homebrew](https://brew.sh/) should also work. You'll also need [XCode and the XCode Command Line Tools](https://developer.apple.com/downloads/).
 
 1. Download and install [macports](https://www.macports.org/install.php).
 2. Follow the macports [install XCode and the XCode Command Line Tools guide here](https://guide.macports.org/#installing.xcode)
+
+install gettext via `sudo port install gettext` or `brew install gettext` depending on which one you picked or have available.
+
+The rest of these instructions should be applicable to both Linux / macOS / WSL once you have the base dependencies installed.
 
 ### configure + build the docker images
 
@@ -28,23 +35,22 @@ In the root directory of your cloned port-of-mars repository, run:
 
 ```bash
 $ ./configure dev
-$ make secrets # create secrets for the database
-$ make         # create a new docker-compose.yml and build client and server docker images
+$ make deploy        # create a new docker-compose.yml and build client and server docker images
 ```
 
 If this completes successfully then you'll be able to bring up all the containers with the usual:
 
-`% docker compose up -d`
+`$ docker compose up -d`
 
 to start all the services (client, server, database, redis). At this point you should be able to access your local instance of Port of Mars at http://localhost:8081
 
 This is a hot-reloading server so any changes to the client should automagically get deployed and made visible without doing anything. If you do run into problems though or need to rebuild your container images, the following commands are often helpful:
 
 ```
-% docker compose restart server # server|client|db|redis or whatever service name in docker-compose.yml you want to restart
-% docker compose down # bring down all services and clean them up / remove them
-% docker compose build --pull # rebuild container images (run docker compose up -d to recreate them afterwards)
-% docker compose exec server bash # enter the running server container (or replace server with any service name defined in docker-compose.yml)
+$ docker compose restart server # server|client|db|redis or whatever service name in docker-compose.yml you want to restart
+$ docker compose down # bring down all services and clean them up / remove them
+$ docker compose build --pull # rebuild container images (run docker compose up -d to recreate them afterwards)
+$ docker compose exec server bash # enter the running server container (or replace server with any service name defined in docker-compose.yml)
 ```
 
 ### Initialize the database
@@ -53,9 +59,9 @@ If you are starting from scratch you will need to initialize the database and in
 
 ```bash
 $ docker compose exec server bash # open a bash shell into the server container
-% yarn typeorm schema:drop        # DESTRUCTIVE OPERATION, be careful with this! Drops the existing port of mars database if it exists
-% yarn typeorm migration:run      # initialize the port of mars database schema and apply all defined typeorm migrations in server/src/migration
-% yarn load-fixtures              # load data fixtures into the database
+$ yarn typeorm schema:drop        # DESTRUCTIVE OPERATION, be careful with this! Drops the existing port of mars database if it exists
+$ yarn typeorm migration:run      # initialize the port of mars database schema and apply all defined typeorm migrations in server/src/migration
+$ yarn load-fixtures              # load data fixtures into the database
 ```
 
 At this point you should be able to test the Port of Mars by visiting `http://localhost:8081` in your browser.
@@ -156,7 +162,7 @@ Research projects, like startups, have evolving needs - this often leads to chan
 We can ask typeorm to automagically generate a migration file with autodetected schema changes using the [`typeorm migration:generate` command](https://typeorm.io/migrations#generating-migrations).
 
 ```bash
-% yarn typeorm migration:generate -n NameOfMigration
+$ yarn typeorm migration:generate -n NameOfMigration
 ```
 
 This will generate a new file in `migrations/` with `up()` and `down()` methods based on the changes to the schema (Entities).
@@ -170,16 +176,16 @@ To display or run database migrations (for schema changes etc.) use `yarn typeor
 Example:
 
 ```bash
-% yarn typeorm migration:show # shows all available migrations and any pending ones
+$ yarn typeorm migration:show # shows all available migrations and any pending ones
 yarn run v1.22.5                                                                                                   
-% ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:show                                  
+$ ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:show                                  
 query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = current_schema() AND "table_name" = 'migrations'
 query: SELECT * FROM "migrations" "migrations"  ORDER BY "id" DESC
  [X] Initial1600968396723              
  [ ] UserMetadataAddition1607117297405
-% yarn typeorm migration:run                          
+$ yarn typeorm migration:run                          
 yarn run v1.22.5                                                                                                   
-% ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run
+$ ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run
 query: SELECT * FROM "information_schema"."tables" WHERE "table_schema" = current_schema() AND "table_name" = 'migrations'
 query: SELECT * FROM "migrations" "migrations"  ORDER BY "id" DESC
 1 migrations are already loaded in the database.                                                                                                                                                                                       
@@ -203,12 +209,12 @@ In addition to the workflow, you can run [Prettier](https://prettier.io/docs/en/
 
 ```bash
 $ docker compose exec client bash
-% yarn lint # runs eslint, checking for potential issues in the code
-% yarn style # runs prettier, checking for formatting
+$ yarn lint # runs eslint, checking for potential issues in the code
+$ yarn style # runs prettier, checking for formatting
 # the same can be done for the server
 $ docker compose exec server bash
-% yarn lint
-% yarn style
+$ yarn lint
+$ yarn style
 ```
 
 ## Test Suite
@@ -253,10 +259,10 @@ You can interact with the server through a basic command line interface tool wit
 
 ```bash
 # list available subcommands
-% yarn cli --help
+$ yarn cli --help
 
 # usage
-% yarn cli [options] [command]
+$ yarn cli [options] [command]
 ```
 
 ## Data Analysis and Export
