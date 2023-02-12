@@ -24,8 +24,8 @@ macOS has some pretty ancient CLI tooling that won't cut it to build this applic
 
 1. Download and install [macports](https://www.macports.org/install.php).
 2. Follow the macports [install XCode and the XCode Command Line Tools guide here](https://guide.macports.org/#installing.xcode)
-
-install gettext via `sudo port install gettext` or `brew install gettext` depending on which one you picked or have available.
+3. (for Apple Silicon M1/M2 chips only) set the `DOCKER_DEFAULT_PLATFORM` environment variable to `linux/amd64` e.g., `$ export DOCKER_DEFAULT_PLATFORM=linux/amd64`. To make sure this is always set in your environment put the export in your shell startup script (e.g., `.bash_profile` for bash, `.zprofile` for zsh etc).
+4. Make sure gettext is installed, either via `sudo port install gettext` or `brew install gettext` depending on which one you picked or have available.
 
 The rest of these instructions should be applicable to both Linux / macOS / WSL once you have the base dependencies installed.
 
