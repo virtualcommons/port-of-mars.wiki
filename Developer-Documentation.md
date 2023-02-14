@@ -46,7 +46,7 @@ to start all the services (client, server, database, redis). At this point you s
 
 This is a hot-reloading server so any changes to the client should automagically get deployed and made visible without doing anything. If you do run into problems though or need to rebuild your container images, the following commands are often helpful:
 
-```
+```bash
 $ docker compose restart server # server|client|db|redis or whatever service name in docker-compose.yml you want to restart
 $ docker compose down # bring down all services and clean them up / remove them
 $ docker compose build --pull # rebuild container images (run docker compose up -d to recreate them afterwards)
