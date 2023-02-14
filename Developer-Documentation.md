@@ -61,7 +61,7 @@ If you are starting from scratch you will need to initialize the database and in
 $ docker compose exec server bash # open a bash shell into the server container
 $ yarn typeorm schema:drop        # DESTRUCTIVE OPERATION, be careful with this! Drops the existing port of mars database if it exists
 $ yarn typeorm migration:run      # initialize the port of mars database schema and apply all defined typeorm migrations in server/src/migration
-$ yarn load-fixtures              # load data fixtures into the database
+$ /scripts/openbeta/setup.sh      # initialize tournament to be able to play the game
 ```
 
 At this point you should be able to test the Port of Mars by visiting `http://localhost:8081` in your browser.
