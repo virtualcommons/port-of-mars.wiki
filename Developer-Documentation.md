@@ -7,12 +7,14 @@ $ git clone https://github.com/virtualcommons/port-of-mars.git
 
 ## Build the codebase: Linux CLI
 
-These instructions assume you're familiar with the Linux / macOS command line. They *might* work on a Windows Subsystem for Linux setup + Docker engine but we don't have the resources to test that so if you get that working please let us know [by submitting an issue](https://github.com/virtualcommons/port-of-mars/issues/new) or [posting in GitHub discussions](https://github.com/virtualcommons/port-of-mars/discussions/new?category=general) with the relevant details.
+These instructions assume you're familiar with the Linux / macOS command line. They *might* work on a Windows Subsystem for Linux setup + Docker engine but we don't have the resources to test that - if you get that working please let us know [by submitting an issue](https://github.com/virtualcommons/port-of-mars/issues/new) or [posting in our GitHub discussions](https://github.com/virtualcommons/port-of-mars/discussions/new?category=general) with the relevant details.
 
 Base dependencies:
 
-1. An up-to-date version of [Docker](https://docs.docker.com/engine/install/#server) installed as well as [make](https://www.gnu.org/software/make/).
-2. The [gettext package](https://www.gnu.org/software/gettext/) for [envsubst](https://www.gnu.org/software/gettext/manual/html_node/envsubst-Invocation.html). Usually this is already available on a base Linux install.
+1. An up-to-date version of [Docker](https://docs.docker.com/engine/install/#server) installed
+2. [make](https://www.gnu.org/software/make/)
+3. bash 5.x
+3. [gettext package](https://www.gnu.org/software/gettext/) for [envsubst](https://www.gnu.org/software/gettext/manual/html_node/envsubst-Invocation.html)
 
 You might want to alias docker compose to something easier to type since it will be frequently used, for example:
 
@@ -24,8 +26,8 @@ macOS has some pretty ancient CLI tooling that won't cut it to build this applic
 
 1. Download and install [macports](https://www.macports.org/install.php).
 2. Follow the macports [install XCode and the XCode Command Line Tools guide here](https://guide.macports.org/#installing.xcode)
-3. (for Apple Silicon M1/M2 chips only) set the `DOCKER_DEFAULT_PLATFORM` environment variable to `linux/amd64` e.g., `$ export DOCKER_DEFAULT_PLATFORM=linux/amd64`. To make sure this is always set in your environment put the export in your shell startup script (e.g., `.bash_profile` for bash, `.zprofile` for zsh etc).
-4. Make sure gettext is installed, either via `sudo port install gettext` or `brew install gettext` depending on which one you picked or have available.
+3. Install / upgrade bash and gettext `$ sudo port install bash gettext`
+4. *(Apple Silicon M1/M2 chips only)* set the `DOCKER_DEFAULT_PLATFORM` environment variable to `linux/amd64` e.g., `$ export DOCKER_DEFAULT_PLATFORM=linux/amd64`. To make sure this is always set in your environment put the export command in your shell startup script (e.g., `.bash_profile` for bash, `.zprofile` for zsh etc). You can find out what shell you are running with the command `$ echo $0`
 
 The rest of these instructions should be applicable to both Linux / macOS / WSL once you have the base dependencies installed.
 
@@ -34,23 +36,19 @@ The rest of these instructions should be applicable to both Linux / macOS / WSL 
 In the root directory of your cloned port-of-mars repository, run:
 
 ```bash
-$ ./configure dev
-$ make deploy        # create a new docker-compose.yml and build client and server docker images
+$ ./configure dev                 # this may fail if you do not have envsubst / gettext installed or are using an old version of bash
+$ make initialize deploy          # create a new docker-compose.yml, build client and server docker images, initialize database
 ```
 
-If this completes successfully then you'll be able to bring up all the containers with the usual:
-
-`$ docker compose up -d`
-
-to start all the services (client, server, database, redis). At this point you should be able to access your local instance of Port of Mars at http://localhost:8081
+In general, `$ make deploy` is what you can use to start all the services (client, server, database, redis). After pulling any changes from git, `$ make deploy` will build the new images and recreate their containers. At this point you should be able to access your local instance of Port of Mars at http://localhost:8081
 
 This is a hot-reloading server so any changes to the client should automagically get deployed and made visible without doing anything. If you do run into problems though or need to rebuild your container images, the following commands are often helpful:
 
 ```bash
 $ docker compose restart server # server|client|db|redis or whatever service name in docker-compose.yml you want to restart
-$ docker compose down # bring down all services and clean them up / remove them
+$ docker compose down # bring down all services to keep your system load clean
 $ docker compose build --pull # rebuild container images (run docker compose up -d to recreate them afterwards)
-$ docker compose exec server bash # enter the running server container (or replace server with any service name defined in docker-compose.yml)
+$ docker compose exec server bash # enter the running server container (replace server with any service name defined in `docker-compose.yml`)
 ```
 
 ### Initialize the database
@@ -59,12 +57,10 @@ If you are starting from scratch you will need to initialize the database and in
 
 ```bash
 $ docker compose exec server bash # open a bash shell into the server container
-$ yarn typeorm schema:drop        # DESTRUCTIVE OPERATION, be careful with this! Drops the existing port of mars database if it exists
-$ yarn typeorm migration:run      # initialize the port of mars database schema and apply all defined typeorm migrations in server/src/migration
-$ /scripts/openbeta/setup.sh      # initialize tournament to be able to play the game
+$ yarn initdb        # DESTRUCTIVE OPERATION, be careful with this! Drops the existing port of mars database if it exists
 ```
 
-At this point you should be able to test the Port of Mars by visiting `http://localhost:8081` in your browser.
+You should now be able to test the Port of Mars by visiting `http://localhost:8081` in your browser.
 
 ## Development Environment
 
