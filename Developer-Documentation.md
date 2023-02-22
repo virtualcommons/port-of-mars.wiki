@@ -11,7 +11,7 @@ These instructions assume you're familiar with the Linux / macOS command line. T
 
 Alternatively, running ubuntu in a virtual machine should ensure being able to follow this guide without issue. A guide for running the latest Ubuntu release (22.04/22.10) with Virtualbox 7 can be found here: https://ubuntu.com/tutorials/how-to-run-ubuntu-desktop-on-a-virtual-machine-using-virtualbox. In order for this to be practical it is recommended to allocate as much system resources as possible (ideally 8GB+ of RAM and half of your CPU cores) to the virtual machine and limit background processes on the host. Some additional optimizations like https://blogs.oracle.com/scoter/post/oracle-vm-virtualbox-61-3d-acceleration-for-ubuntu-1804-and-2004-virtual-machines can be enabled to squeeze more performance out.
 
-Base dependencies:
+**Base dependencies:**
 
 1. An up-to-date version of [Docker](https://docs.docker.com/engine/install/#server) installed
 2. [make](https://www.gnu.org/software/make/)
