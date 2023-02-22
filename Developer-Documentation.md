@@ -64,6 +64,8 @@ You should now be able to test the Port of Mars by visiting `http://localhost:80
 
 ## Development Environment
 
+*Note that much of this setup is optional and only serves to give a sensible dev environment. Configuration can be customized to suit one's preferred workflow.
+
 [VSCode](https://code.visualstudio.com/) is recommended as a primary editor/IDE for this project due to native plugin support for Vue/Typescript as well as LiveShare which lets you easily collaborate with each other.
 
 ### Recommended VSCode Plugins
