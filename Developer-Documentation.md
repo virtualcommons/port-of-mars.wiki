@@ -39,10 +39,13 @@ In the root directory of your cloned port-of-mars repository, run:
 
 ```bash
 $ ./configure dev                 # this may fail if you do not have envsubst / gettext installed or are using an old version of bash
-$ make initialize deploy          # create a new docker-compose.yml, build client and server docker images, initialize database
+$ make initialize          # create a new docker-compose.yml, build client and server docker images, initialize database
+$ make deploy              # start the docker containers up
 ```
 
-In general, `$ make deploy` is what you can use to start all the services (client, server, database, redis). After pulling any changes from git, `$ make deploy` will build the new images and recreate their containers. At this point you should be able to access your local instance of Port of Mars at http://localhost:8081
+In general, `$ make deploy` is what you can use to start all the services (client, server, database, redis). Right after a `$ git pull && make deploy`.
+
+At this point you should be able to access your local instance of Port of Mars at http://localhost:8081
 
 This is a hot-reloading server so any changes to the client should automagically get deployed and made visible without doing anything. If you do run into problems though or need to rebuild your container images, the following commands are often helpful:
 
