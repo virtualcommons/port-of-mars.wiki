@@ -270,6 +270,9 @@ $ yarn cli --help
 $ yarn cli [options] [command]
 ```
 
+### Useful commands
+`yarn cli accounts setadmin --username <username>` - set admin flag on a user, allowing access to the admin dashboard
+
 ## Data Analysis and Export
 
 ### Exporting Data
