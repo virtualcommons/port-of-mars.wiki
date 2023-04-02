@@ -9,7 +9,7 @@ $ git clone https://github.com/virtualcommons/port-of-mars.git
 
 These instructions assume you're familiar with the Linux / macOS command line. They *might* work on a Windows Subsystem for Linux setup + Docker engine but we don't have the resources to test that - if you get that working please let us know [by submitting an issue](https://github.com/virtualcommons/port-of-mars/issues/new) or [posting in our GitHub discussions](https://github.com/virtualcommons/port-of-mars/discussions/new?category=general) with the relevant details.
 
-Alternatively, running ubuntu in a virtual machine should ensure being able to follow this guide without issue. A guide for running the latest Ubuntu release (22.04/22.10) with Virtualbox 7 can be found here: https://ubuntu.com/tutorials/how-to-run-ubuntu-desktop-on-a-virtual-machine-using-virtualbox. In order for this to be practical it is recommended to allocate as much system resources as possible (ideally 8GB+ of RAM and half of your CPU cores) to the virtual machine and limit background processes on the host. Some additional optimizations like https://blogs.oracle.com/scoter/post/oracle-vm-virtualbox-61-3d-acceleration-for-ubuntu-1804-and-2004-virtual-machines can be enabled to squeeze more performance out.
+Alternatively, running Linux in a virtual machine should ensure being able to follow this guide without issue. A guide for running the latest Ubuntu release (22.04/22.10) with Virtualbox 7 can be found here: https://ubuntu.com/tutorials/how-to-run-ubuntu-desktop-on-a-virtual-machine-using-virtualbox. In order for this to be practical it is recommended to allocate as much system resources as possible (ideally 8GB+ of RAM and half of your CPU cores) to the virtual machine and limit background processes on the host. Some additional optimizations like https://blogs.oracle.com/scoter/post/oracle-vm-virtualbox-61-3d-acceleration-for-ubuntu-1804-and-2004-virtual-machines can be enabled to squeeze more performance out.
 
 **Base dependencies:**
 
@@ -84,7 +84,7 @@ You should now be able to test the Port of Mars by visiting `http://localhost:80
 
 With the monorepo (project root) opened as a workspace in VSCode, Vetur will struggle to find `tsconfig.json`.
 
-To solve this add a file `vetur.config.js` to the project root:
+To solve this create a new file (if it doesn't already exist) named `vetur.config.js` to your project root directory:
 ```javascript
 module.exports = {
   projects: [
@@ -99,7 +99,8 @@ module.exports = {
 
 The following VSCode settings will configure the prettier extension to to use the project config and format JS, TS, and Vue files on save.
 
-`.vscode/settings.json` in the project root
+Create / edit the file `.vscode/settings.json` relative to your project root directory:
+
 ```json
 {
   "editor.tabSize": 2,
