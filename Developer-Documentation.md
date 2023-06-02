@@ -161,7 +161,7 @@ $ git config blame.ignoreRevsFile .git-blame-ignore-revs
 
 Research projects, like startups, have evolving needs - this often leads to changes in the data model and underlying schema. To manage these changes we use [typeorm migrations](https://typeorm.io/migrations) so we can reliably test data model changes locally and synchronize staging and production databases reproducibly.
 
-All of these commands need to be executed _within_ the server Docker container, so first run `$ docker exec server bash` before running these commands.
+All of these commands need to be executed _within_ the server Docker container, so first run `$ docker compose exec server bash` before running these commands.
 
 ### Create a migration
 
