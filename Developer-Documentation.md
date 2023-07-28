@@ -31,6 +31,10 @@ macOS has some pretty ancient CLI tooling that won't cut it to build this applic
 3. Install / upgrade bash and gettext `$ sudo port install bash gettext`
 4. *(Apple Silicon M1/M2 chips only)* set the `DOCKER_DEFAULT_PLATFORM` environment variable to `linux/amd64` e.g., `$ export DOCKER_DEFAULT_PLATFORM=linux/amd64`. To make sure this is always set in your environment put the export command in your shell startup script (e.g., `.bash_profile` for bash, `.zprofile` for zsh etc). You can find out what shell you are running with the command `$ echo $0`
 
+> **Note**
+>
+> Increasing the virtual disk size may also be necessary since compatibility/OS stuff may take up a large portion of the default amount. This can be done in Docker Desktop (**settings > resources > disk image size**)
+
 The rest of these instructions should be applicable to both Linux / macOS / WSL once you have the base dependencies installed.
 
 ### configure + build the docker images
