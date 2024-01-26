@@ -8,15 +8,15 @@ Diagram by @chrstngyn
 
 ## create the tournament shell
 
-1. Create a new tournament via `yarn cli:prod tournament create --tournamentName "Fall 2020 Mars Madness"`
-2. Create the first tournament round with appropriate intro/exit survey URLs, numberOfGameRounds e.g., `% yarn cli:prod tournament round create --tournamentId <pk> --introSurveyUrl=https://asu.qualtrics.etc --exitSurveyUrl=https://foo --numberOfGameRounds=27`
-3. Create scheduled tournament round dates: `% yarn cli:prod tournament round date --tournamentRoundId 6 --date "2020-10-02T15:00:00-07:00"`
-4. Set `isSignUpEnabled` to false in `keys/settings.json` to prevent users from going to the generic `thanks for signing up!` SignedUp page and run `% yarn cli:prod settings reload` to get it to take effect
+1. Create a new tournament via `npm run cli:prod -- tournament create --tournamentName "Fall 2020 Mars Madness"`
+2. Create the first tournament round with appropriate intro/exit survey URLs, numberOfGameRounds e.g., `% npm run cli:prod -- tournament round create --tournamentId <pk> --introSurveyUrl=https://asu.qualtrics.etc --exitSurveyUrl=https://foo --numberOfGameRounds=27`
+3. Create scheduled tournament round dates: `% npm run cli:prod -- tournament round date --tournamentRoundId 6 --date "2020-10-02T15:00:00-07:00"`
+4. Set `isSignUpEnabled` to false in `keys/settings.json` to prevent users from going to the generic `thanks for signing up!` SignedUp page and run `% npm run cli:prod -- settings reload` to get it to take effect
 5. Test
 
 ## add the next round and invite eligible participants from the previous round
 
-1. backup db via `yarn backupdb`
+1. backup db via `npm run backupdb`
 2. create new tournament round with appropriate intro and exit survey URLs and numberOfGameRounds as needed. Second round and later has a different introSurveyUrl but the same exitSurveyUrl
 3. create new scheduled tournament round dates for tournament round
 4. find eligible participants (top N point scorers from all games ending in victory) and select their user ids
@@ -31,24 +31,24 @@ In the future it would be nice to have a tournament admin dashboard to perform s
 2. Set up invitations
 3. Create a Google Calendar invite with a hidden invite list to help them keep track of the timing - should also consider putting the "Add to calendar" button prominently in the player dashboard for the championship round.
 
-## yarn cli commands
+## cli commands
 
 ### Create a new tournament round
 
 ```
-yarn cli:prod tournament round create --tournamentId <pk> --introSurveyUrl=https://asu.qualtrics.etc --numberOfGameRounds=11
+npm run cli:prod -- tournament round create --tournamentId <pk> --introSurveyUrl=https://asu.qualtrics.etc --numberOfGameRounds=11
 ```
 
 ### Create a set of invites for users
 
 ```
-yarn cli:prod tournament round invite --tournamentRoundId 6 --userIds 10 11 12 13 14 15
+npm run cli:prod -- tournament round invite --tournamentRoundId 6 --userIds 10 11 12 13 14 15
 ```
 
 ### Export emails of invitees for a tournament round
 
 ```
-yarn cli:prod tournament round emails --tournamentRoundId 6
+npm run cli:prod -- tournament round emails --tournamentRoundId 6
 ```
 
 This creates an `emails.txt` csv file to use for creating an email to send out.
@@ -56,7 +56,7 @@ This creates an `emails.txt` csv file to use for creating an email to send out.
 ### create new scheduled tournament round date
 
 ```
-% yarn cli:prod tournament round date --tournamentRoundId 6 --date "2020-10-02T15:00:00-07:00"
+% npm run cli:prod -- tournament round date --tournamentRoundId 6 --date "2020-10-02T15:00:00-07:00"
 ```
 
 Creates a new scheduled TournamentRoundDate for round ID 6 at October 2, 2020 at 3PM local Arizona time.
@@ -68,7 +68,7 @@ Edit `server/deploy/settings.template.json` (if you want to make a permanent cha
 Then exec into the server container and run
 
 ```
-% yarn cli:prod settings reload
+% npm run cli:prod -- settings reload
 ```
 
 to save your new settings
@@ -91,7 +91,7 @@ find users who have signed up but haven't participated yet (for reminder emails)
 ### Finalize an incomplete game
 
 ```
-yarn cli:prod game finalize --gameId <gameId>
+npm run cli:prod -- game finalize --gameId <gameId>
 ```
 
 Changes a games status from incomplete to victory/failure depending on game events.
