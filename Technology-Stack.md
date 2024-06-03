@@ -20,7 +20,7 @@ Bootstrap Vue provides one of the most comprehensive implementations of the Boot
 
 - [Node.js](https://nodejs.org/en/)
 - [colyseus](https://colyseus.io/) as the multiplayer framework for data synchronization within game "rooms"
-- express endpoints for data
+- express endpoints for data access and retrieval
 
 # Authentication
 
