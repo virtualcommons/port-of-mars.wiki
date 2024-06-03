@@ -79,27 +79,12 @@ You should now be able to test the Port of Mars by visiting `http://localhost:80
 
 ### Recommended VSCode Plugins
 
-- [Vetur](https://marketplace.visualstudio.com/items?itemName=octref.vetur) - Vue 2 language features
+- [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) - Vue language features
 - [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) and [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) - code linting/formatting
 - [GitLens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) - blame annotations and more for git
 - [Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare) - collaboration
 
 ### VSCode Plugin Setup
-
-With the monorepo (project root) opened as a workspace in VSCode, Vetur will struggle to find `tsconfig.json`.
-
-To solve this create a new file (if it doesn't already exist) named `vetur.config.js` to your project root directory:
-```javascript
-module.exports = {
-  projects: [
-    {
-      root: "./client",
-      package: "./package.json",
-      tsconfig: "./tsconfig.json"
-    }
-  ]
-};
-```
 
 The following VSCode settings will configure the prettier extension to to use the project config and format JS, TS, and Vue files on save.
 
