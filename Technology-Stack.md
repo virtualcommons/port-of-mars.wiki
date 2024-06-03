@@ -17,21 +17,23 @@ Bootstrap Vue provides one of the most comprehensive implementations of the Boot
 
 
 # Backend
-**[Node.js](https://nodejs.org/en/)**
+
+- [Node.js](https://nodejs.org/en/)
+- [colyseus](https://colyseus.io/) as the multiplayer framework for data synchronization within game "rooms"
+- express endpoints for data
 
 # Authentication
-**[ActiveDirectory for Node](https://www.npmjs.com/package/activedirectory)**
 
-ActiveDirectory is an ldapjs client for authN (authentication) and authZ (authorization) for Microsoft Active Directory with range retrieval support for large Active Directory installations.
-
+[passport js's oauth2 module](https://www.passportjs.org/packages/passport-oauth2/) and google / meta oauth for user sign in
 
 # Database
-**[PostgreSQL](https://www.postgresql.org/)**
+
+- [typeorm](https://typeorm.io) 
+- [PostgreSQL](https://www.postgresql.org/)
 
 # Version Control
-**[GitHub](https://github.com)**
 
-GitHub is a web-based hosting service for software development projects that use the Git revision control system. 
+
 
 # Documentation
 
