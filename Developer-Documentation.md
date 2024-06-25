@@ -156,10 +156,10 @@ All of these commands need to be executed _within_ the server Docker container, 
 We can ask typeorm to automagically generate a migration file with autodetected schema changes using the [`typeorm migration:generate` command](https://typeorm.io/migrations#generating-migrations).
 
 ```bash
-$ npm run -- typeorm migration:generate -n NameOfMigration
+$ npm run -- typeorm migration:generate src/migration/NameOfMigration
 ```
 
-This will generate a new file in `migrations/` with `up()` and `down()` methods based on the changes to the schema (Entities).
+This will generate a new file in `migration/` with `up()` and `down()` methods based on the changes to the schema (Entities).
 
 If we want to create an empty migration (for example, to perform a data cleaning migration), we can use the [`typeorm migration:create` command](https://typeorm.io/migrations#creating-a-new-migration) instead.
 
