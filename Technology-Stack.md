@@ -28,13 +28,31 @@ Bootstrap Vue provides one of the most comprehensive implementations of the Boot
 
 # Database
 
+Currently using:
+
 - [typeorm](https://typeorm.io) 
 - [PostgreSQL](https://www.postgresql.org/)
 
+To upgrade postgresql docker image and container do the following:
+
+steps to upgrade db image:
+
+0. upgrade db version in `base.yml`
+1. backup db via `npm run backupdb` in the server container
+2. copy the generated pom-(date).sql out from the server container into
+   the host, e.g., `docker compose cp server:/code/server/pom-db.sql .`
+3. stop db container
+3. upgrade to new postgres image in docker-compose.yml
+4. backup postgres data directory e.g., `mv docker/data{,.backup}`
+5. regenerate `docker-compose.yml` via `make docker-compose.yml` or
+   `make deploy`
+6. `docker compose up -d`
+7. copy pom-db.sql into server container and run
+   `npm run dangerously-loaddb`
+
 # Version Control
 
-
-
 # Documentation
+
 
 # Deployment
